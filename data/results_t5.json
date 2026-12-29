@@ -1,82 +1,47 @@
 {
-  "theorem": "T5: GW phase dephasing, Cramer-Rao bias dominance, and read-only legacy TOV archive audit",
-  "dephasing_along_Mb1p55_track": {
-    "f_Cow_Hz": {
-      "cycles_0p05_to_3p50s": 1065.0706814761306,
-      "rad_0p05_to_3p50s": 6692.036456958573,
-      "cycles_0p20_to_1p20s": 221.00879422900988,
-      "rad_0p20_to_1p20s": 1388.6392086571914
-    },
-    "f_CA_mono_Hz": {
-      "cycles_0p05_to_3p50s": 2591.364076892551,
-      "rad_0p05_to_3p50s": 16282.020693484268,
-      "cycles_0p20_to_1p20s": 452.0419063181529,
-      "rad_0p20_to_1p20s": 2840.263064007669
-    },
-    "f_CA_mono_red_Hz": {
-      "cycles_0p05_to_3p50s": 961.0902643915033,
-      "rad_0p05_to_3p50s": 6038.708228098038,
-      "cycles_0p20_to_1p20s": 195.38587977247045,
-      "rad_0p20_to_1p20s": 1227.6456890167435
-    },
-    "f_CA_mult_Hz": {
-      "cycles_0p05_to_3p50s": 1194.2467650973563,
-      "rad_0p05_to_3p50s": 7503.67372760646,
-      "cycles_0p20_to_1p20s": 177.40038351256385,
-      "rad_0p20_to_1p20s": 1114.639483174165
-    },
-    "f_CA_mult_red_Hz": {
-      "cycles_0p05_to_3p50s": -119.99683833451577,
-      "rad_0p05_to_3p50s": -753.9623715314336,
-      "cycles_0p20_to_1p20s": -29.754013614342863,
-      "rad_0p20_to_1p20s": -186.94998117126045
-    },
-    "f_N_full_Hz": {
-      "cycles_0p05_to_3p50s": -966.9990525238708,
-      "rad_0p05_to_3p50s": -6075.834238874566,
-      "cycles_0p20_to_1p20s": -228.54110076761057,
-      "rad_0p20_to_1p20s": -1435.9660864297
-    }
-  },
-  "t_1rad_decoherence_1kHz": [
+  "theorem": "T5: Closed-form parametric phase-decoherence & Cramer-Rao scaling laws, and read-only legacy TOV archive audit",
+  "is_simulation_detectability_claim": false,
+  "retraction_note": "Revision 1 retracts all time-dependent t_pb windows, GW-cycle phase-drift counts, and track-based detectability statements from Revision 0 because the original (t_pb, Gamma_eff, R) sequence was typed in as constants without a cited simulation profile source. Only closed-form parametric scaling formulas and the read-only legacy TOV archive audit remain.",
+  "t_1rad_decoherence_parametric_formula": "T_1rad = 1 / (2 * pi * f_0 * |eps_f|)",
+  "t_1rad_parametric_at_1kHz": [
     {
       "abs_eps_f": 0.025,
-      "t_1rad_ms_at_1kHz": 6.366197723675813,
-      "t_halfcycle_ms_at_1kHz": 20.0
+      "t_1rad_ms_per_1kHz": 6.366197723675813,
+      "t_halfcycle_ms_per_1kHz": 20.0
     },
     {
       "abs_eps_f": 0.05,
-      "t_1rad_ms_at_1kHz": 3.1830988618379066,
-      "t_halfcycle_ms_at_1kHz": 10.0
+      "t_1rad_ms_per_1kHz": 3.1830988618379066,
+      "t_halfcycle_ms_per_1kHz": 10.0
     },
     {
       "abs_eps_f": 0.1,
-      "t_1rad_ms_at_1kHz": 1.5915494309189533,
-      "t_halfcycle_ms_at_1kHz": 5.0
+      "t_1rad_ms_per_1kHz": 1.5915494309189533,
+      "t_halfcycle_ms_per_1kHz": 5.0
     },
     {
       "abs_eps_f": 0.15,
-      "t_1rad_ms_at_1kHz": 1.0610329539459689,
-      "t_halfcycle_ms_at_1kHz": 3.3333333333333335
+      "t_1rad_ms_per_1kHz": 1.0610329539459689,
+      "t_halfcycle_ms_per_1kHz": 3.3333333333333335
     },
     {
       "abs_eps_f": 0.2,
-      "t_1rad_ms_at_1kHz": 0.7957747154594766,
-      "t_halfcycle_ms_at_1kHz": 2.5
+      "t_1rad_ms_per_1kHz": 0.7957747154594766,
+      "t_halfcycle_ms_per_1kHz": 2.5
     },
     {
       "abs_eps_f": 0.3,
-      "t_1rad_ms_at_1kHz": 0.5305164769729844,
-      "t_halfcycle_ms_at_1kHz": 1.6666666666666667
+      "t_1rad_ms_per_1kHz": 0.5305164769729844,
+      "t_halfcycle_ms_per_1kHz": 1.6666666666666667
     }
   ],
   "cramer_rao_sympy": {
     "time_variance_coeff": "pi**2*T**2/3",
     "sigma_f_Hz_formula": "sqrt(3) / (pi * SNR * T)",
-    "at_SNR10_T0p2s_f1kHz": {
-      "sigma_f_Hz": 0.27566444771089604,
-      "bias_over_sigma_at_20pct": 725.5197456936871,
-      "bias_over_sigma_at_3pct": 108.82796185405307
+    "bias_over_sigma_formula": "|eps_f| * pi * SNR * f_0 * T / sqrt(3)",
+    "unit_scaling_SNR1_T1s_f1kHz": {
+      "sigma_f_Hz": 0.5513288954217921,
+      "bias_over_sigma_per_unit_eps_f": 1813.7993642342178
     }
   },
   "legacy_archive_audit": {

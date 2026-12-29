@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """
-Theorem 1 — Exact hydrostatic & metric anatomy of effective relativistic
-monopole potentials (Rampp & Janka 2002 TOV_POT; Marek et al. 2006 Case A)
-versus full GR (TOV) and Newtonian gravity.
+Theorem 1 — Exact hydrostatic & metric anatomy of angle-averaged (l=0)
+effective-potential background corrections (Rampp & Janka 2002 TOV_POT;
+Marek et al. 2006 astro-ph/0502161 Case A, Eqs. 2, 4, 5, 6, 7, 11) versus
+full GR (TOV) and Newtonian gravity.
+
+Note: In Phi_eff = Phi - Phibar + Phibar_TOV (astro-ph/0502161 Eq. 7),
+"monopole" refers strictly to replacing the angle-averaged (l=0) potential
+background; the l=2 Newtonian Poisson perturbation delta Phi is RETAINED.
 
 Certifies:
   1. Exact Schwarzschild interior (constant-density incompressible) closed-form
@@ -23,7 +28,8 @@ import os
 import pathlib
 
 if not __debug__ or (os.environ.get("PYTHONOPTIMIZE", "0") not in ("", "0")):
-    raise SystemExit("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.")
+    __import__("sys").stderr.write("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.\n")
+    raise SystemExit(2)
 
 import sympy as sp
 from flint import arb, ctx

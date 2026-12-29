@@ -1,7 +1,7 @@
 {
   "n_papers_total": 27,
   "n_checked_by_calculation": 10,
-  "n_flagged": 4,
+  "n_flagged": 5,
   "n_manual_reading_only": 17,
   "checked_by_calculation": [
     {
@@ -41,7 +41,7 @@
       "rel_diff": 0.021739130434782615,
       "tol_rel": 0.05,
       "flagged": false,
-      "note": "Exact ratio 1100/920 - 1 = +19.57% matches printed '+20%'; also aligns with our CA_mR track (+17.5% to +21.3% for t=0.35-3.50 s)."
+      "note": "Exact ratio 1100/920 - 1 = +19.57% matches printed '+20%'. Note: M15 uses Marek+2006 Eqs. (6)-(7) (retaining delta Phi_{l=2}); shift arises from omitted relativistic kinematics in buoyancy/g-mode frequencies, NOT from setting delta Phi_{l=2} = 0."
     },
     {
       "id": "AUD-04",
@@ -54,33 +54,33 @@
       "rel_diff": 0.012845849802371618,
       "tol_rel": 0.05,
       "flagged": false,
-      "note": "Exact ratio 510/920 - 1 = -44.57% matches printed '-44%'; aligns with Newtonian track (-43.0% at t=0.10 s, -54.2% at t=0.05 s)."
+      "note": "Exact ratio 510/920 - 1 = -44.57% matches printed '-44%'; static Gamma=2, K=100 Newtonian f-mode sweep spans -5.4% (C=0.028) to -56.4% (C=0.233) at matched M_b."
     },
     {
       "id": "AUD-05",
       "arxiv_id": "2502.14836v3",
-      "locator": "Sec. 3.2.5",
-      "claim": "Effective-potential frequency overestimation (~20%) vs our lapse-redshifted monopole Case A mean (t=0.35-3.50 s)",
+      "locator": "Sec. 3.2.5 (citing Ref. 305 = MJM 2013)",
+      "claim": "Effective-potential frequency overestimation (~20%) vs full Gamma=2, K=100 unredshifted CA_Nhydro (Eqs. 6-7, delta Phi kept) mean",
       "printed_value": 20.0,
-      "computed_value": 20.426467875163613,
-      "abs_diff": 0.4264678751636133,
-      "rel_diff": 0.021323393758180664,
+      "computed_value": 23.037375196972086,
+      "abs_diff": 3.0373751969720857,
+      "rel_diff": 0.1518687598486043,
       "tol_rel": 0.05,
-      "flagged": false,
-      "note": "Consistent with Janka 2025 (~20%), whereas unredshifted CA_mono reaches +37.8% to +63.1% and CA_mult_red drops to -3.7% to -2.3%."
+      "flagged": true,
+      "note": "Unredshifted CA_Nhydro static polytropic f-mode bias spans +4.62% to +43.05% (mean +23.04%) across C=0.028-0.233; dynamically flagged because static global f-modes vary strongly with compactness/EOS and differ from MJM 2013's surface buoyancy/g-mode comparison."
     },
     {
       "id": "AUD-06",
       "arxiv_id": "2009.05206v1",
       "locator": "Abstract",
-      "claim": "Relativistic Cowling f-mode overestimation (~20%) vs our exact DL85-vs-Cowling track mean (t=0.35-3.50 s)",
+      "claim": "Relativistic Cowling f-mode overestimation (~20%) vs full Gamma=2, K=100 DL85-vs-Cowling sweep mean",
       "printed_value": 20.0,
-      "computed_value": 22.81534677658807,
-      "abs_diff": 2.8153467765880684,
-      "rel_diff": 0.14076733882940343,
+      "computed_value": 19.267050241035783,
+      "abs_diff": 0.7329497589642173,
+      "rel_diff": 0.03664748794821086,
       "tol_rel": 0.2,
       "flagged": false,
-      "note": "Track spans +11.4% (t=0.05 s) to +23.5% (t=1.20 s); Gamma=2 sweep spans +9.3% (C=0.233) to +31.9% (C=0.028) \u2014 flagged for compactness dependence."
+      "note": "Static Gamma=2, K=100 sweep spans +9.28% (C=0.233) to +31.92% (C=0.028); mean=+19.27%."
     },
     {
       "id": "AUD-07",

@@ -13,7 +13,7 @@ Certifies:
      cited in 2110.03131 Eq. (4); Sotani, Takiwaki & Togashi 2021 Eqs. (3) & (5);
      Sotani, Muller & Takiwaki 2025 Eq. (3) [f_2D] and Eq. (1) [f_Cow]; plus the
      visually confirmed Table 1 sign flips in arXiv:2607.22909!) along our exact
-     full-GR Mb = 1.55 Msun PNS contraction track.
+     full-GR Mb = 1.55 Msun static parametric (Gamma, R_GR) benchmark grid.
   3. Exact 80-dps Arb parameter-inversion bias propagation:
        f -> rho_bar (delta rho_bar / rho_bar = 2 eps + eps^2),
        f -> R at fixed M (delta R / R = (1 + eps)^(-2/3) - 1),
@@ -27,7 +27,8 @@ import os
 import pathlib
 
 if not __debug__ or (os.environ.get("PYTHONOPTIMIZE", "0") not in ("", "0")):
-    raise SystemExit("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.")
+    __import__("sys").stderr.write("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.\n")
+    raise SystemExit(2)
 
 import sympy as sp
 from flint import arb, ctx
@@ -98,8 +99,8 @@ def eval_universal_relations():
     # 4) Sotani, Muller & Takiwaki (2025), 2509.19724 Eq. (3):
     #    f_2D_SMT25 = 0.0082 + 4.5908 x - 2.6821 x^2
     # Note: Also check 2509.19724 Eqs. (1) & (3) apply to PNS surface rho=10^11 g/cm^3;
-    # comparing against our polytropic Mb=1.55 Msun track tests structural sensitivity!
-    for r in cpp["pns_contraction_track"]:
+    # comparing against our static parametric (Gamma, R_GR) grid at Mb=1.55 Msun!
+    for r in cpp["parametric_static_grid_Mb1p55"]:
         M = r["M_gr"]
         R = r["R_gr_km"]
         x = math.sqrt((M / 1.4) * (R / 10.0) ** (-3))
@@ -115,8 +116,9 @@ def eval_universal_relations():
         f_smt25 = 0.0082 + 4.5908 * x - 2.6821 * x**2
 
         rows.append({
-            "t_pb_s": r["t_pb_s"],
+            "Gamma": r["Gamma"],
             "R_gr_km": R,
+            "C_gr": r["C_gr"],
             "x_sqrt_norm_rho": x,
             "x_bar_1000M_R2": xb,
             "f_GR_kHz": f_gr_khz,
@@ -159,7 +161,7 @@ def eval_universal_relations():
             "delta_C_at_fixed_M_pct": float(100 * dC),
         })
     return {
-        "track_comparison": rows,
+        "static_grid_comparison": rows,
         "sign_flip_benchmarks_arb80": {
             "x_ref": "0.30",
             "SS19_orig_kHz": ss19_ok.str(18, radius=False),

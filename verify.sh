@@ -10,7 +10,7 @@ export MKL_NUM_THREADS=1
 # Refuse PYTHONOPTIMIZE mode
 if [ "${PYTHONOPTIMIZE:-0}" != "0" ] && [ -n "${PYTHONOPTIMIZE:-}" ]; then
   echo "ERROR: PYTHONOPTIMIZE is refused by verify.sh" >&2
-  exit 1
+  exit 2
 fi
 
 echo "=== PC-12796 VERIFICATION ==="
@@ -34,7 +34,7 @@ python3 -B src/certify_ld85_equations.py --verify
 echo "[5/10] Theorem 1 (Schwarzschild interior, Buchdahl, Case A O(C^2) cancellation, Mb_max)"
 python3 -B src/prove_theorem_1.py --verify
 
-echo "[6/10] Theorem 2 (Kelvin arbitrary-l, Rayleigh-Ritz, 3-way bias decomposition, Python vs C++17)"
+echo "[6/10] Theorem 2 (Kelvin arbitrary-l, Rayleigh-Ritz, Marek+2006 Eqs. 6-7 CA_Nhydro, Python vs C++17)"
 python3 -B src/prove_theorem_2.py --verify
 
 echo "[7/10] Theorem 3 (MJM 2013 GR Brunt-Vaisala, isotropic CFC, 2x2 avoided crossing / LZ)"
@@ -47,7 +47,7 @@ echo "[9/10] Theorem 5 + dynamic 27-PDF primary-source literature audit"
 python3 -B src/prove_theorem_5.py --verify
 python3 -B src/audit_literature.py --verify
 
-echo "[10/10] 30-test adversarial tamper & refusal suite"
+echo "[10/10] 36-test adversarial tamper, refusal & Revision-1 regression suite"
 python3 -B src/tamper_suite.py --verify
 
 PYC_COUNT="$(python3 -B -c 'import os; print(sum(1 for r,d,fs in os.walk(".") if ".git" not in r.split(os.sep) for f in fs if f.endswith((".pyc",".pyo"))))')"

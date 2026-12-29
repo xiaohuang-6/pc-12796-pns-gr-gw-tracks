@@ -25,7 +25,8 @@ import json
 import os
 
 if not __debug__ or (os.environ.get("PYTHONOPTIMIZE", "0") not in ("", "0")):
-    raise SystemExit("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.")
+    __import__("sys").stderr.write("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.\n")
+    raise SystemExit(2)
 
 import mpmath as mp
 

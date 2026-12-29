@@ -8,11 +8,21 @@
 //   2. Relativistic Cowling approximation (TOV background, delta g_{mu nu} = 0)
 //   3. Exact Newtonian full (Poisson delta Phi != 0, 4th-order Pekeris/Cowling-relaxed ODE)
 //   4. Exact Newtonian Cowling (Newtonian background, delta Phi = 0, 2nd-order ODE)
-//   5. Effective-potential TOV-like backgrounds (Rampp & Janka 2002; Marek et al. 2006 Case A)
-//      evaluated at matched BARYONIC MASS M_b (not just matched P_c!) to isolate:
-//        (a) hydrostatic/compaction bias (Delta R / R, Delta sqrt(rho_bar)),
-//        (b) metric-perturbation (Cowling / monopole-potential) bias,
-//        (c) gravitational redshift bias (e^{nu/2}).
+//   5. Effective-potential backgrounds (Rampp & Janka 2002 TOV_POT; Marek et al. 2006
+//      astro-ph/0502161 Case A, Eqs. 2, 4, 5, 6, 7, 11) evaluated at matched
+//      BARYONIC MASS M_b (not just matched P_c!):
+//        - Primary Case A model (CA_NHYDRO): retains the l=2 Newtonian Poisson
+//          potential perturbation delta Phi (Eqs. 6-7: Phi_eff = Phi - Phibar + Phibar_TOV
+//          replaces ONLY the angle-averaged l=0 part!) with unmodified Newtonian
+//          hydrodynamics (rest-mass inertia rho_b, g_eff = dPhi_TOV/dr = ((eps+p)/rho_b)*g_GR,
+//          c_{s,N}^2 = Gamma*p/rho_b, Poisson source 4*pi*delta rho_b), UNREDSHIFTED
+//          (no lapse factor is applied by Newtonian-hydro simulation codes).
+//        - Secondary diagnostics: relativistic-enthalpy inertia (CA_ENTH),
+//          post-hoc diagnostic lapse proxy alpha_CA = <e^{nu/2}>_{M_b}, and
+//          explicitly labeled synthetic delta Phi = 0 Cowling-like ablations
+//          (which do NOT describe Marek et al. 2006 codes).
+//      Part C is a strictly static, time-independent parametric (Gamma, R_GR) grid
+//      at reference M_b = 1.55 M_sun (NO t_pb values, NO contraction time series).
 //
 // Compile: g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror src/pns_qnm_solver.cpp -o src/pns_qnm_solver
 // Usage:   ./src/pns_qnm_solver <output_json_path>
@@ -151,28 +161,19 @@ FineBg build_tov_bg(const Polytrope& eos, double rho_b_c, int N_steps, const std
             double drp = 1.0 / std::sqrt(f);
             return {dm, dmb, dp, dnu, drp};
         } else {
-            // Effective relativistic monopole potential (hydrostatic static limit v = 0, W = 1):
-            //   TOV_POT (Rampp & Janka 2002 Eq. 51-53): m_eff = m_bary_int(4pi r^2 (eps+...)) with (1 + p/eps)/(1 - 2m/r)
-            //   CASE_A  (Marek et al. 2006 Eq. 21): multiplies m_TOV by Gamma_bar = sqrt(1 - 2 m_TOV / r)
-            //   Note: static baryon continuity dm_b/dr = 4 pi r^2 n (NO 1/sqrt(1-2m/r) in Euclidean volume!).
-            //   And dp/dr = -(n + e_int + p) * dPhi_eff/dr (here eps = n + e_int!).
-            //   With TOV_POT: dPhi_eff/dr = (m_TOV + 4pi r^3 p)/(r^2 (1 - 2 m_TOV / r)), where dm_TOV/dr = 4pi r^2 eps.
-            //   With CASE_A:  m_eff = Gamma_eff * m_TOV where Gamma_eff = sqrt(1 - 2 m_TOV / r) (static limit h_v=0),
-            //                 Wait: in Marek+2006 Case A, dm_eff/dr = 4 pi r^2 (eps * Gamma) so m_eff = m_bar!
-            //                 And dPhi_eff/dr = (m_eff + 4 pi r^3 p) * (eps + p) / (r^2 * n * (1 - 2 m_eff / r))
-            //                 (Wait: we multiply by n because dp/dr = -n * dPhi_eff/dr -> -(eps+p) * ...;
-            //                  and for static star Gamma = sqrt(1 - 2 m_TOV / r) gives the factor 1/Gamma inside dm_b!)
-            //                 Specifically in Marek+2006 Eq. (17)-(21):
-            //                   m_eff(r) = int_0^r 4 pi r'^2 (eps) * (Gamma_eff) dr'  with Gamma_eff = sqrt(1 - 2 m_eff / r)!
-            //                   Wait: dm_eff/dr = 4 pi r^2 eps * sqrt(1 - 2 m_eff / r)  (exact Case A definition: exact match to TOV proper-volume mass!).
-            //                   In Case A, dp/dr = -(eps + p) * (m_eff + 4 pi r^3 p) / (r^2 * (1 - 2 m_eff / r))!
-            //                   And baryon mass is M_b = int 4 pi r^2 n dr (Euclidean, NO 1/sqrt(f)!),
-            //                   while in GR M_b = int 4 pi r^2 n / sqrt(f) dr!
+            // Angle-averaged (l=0) effective relativistic potential background in static limit
+            // (v = 0, no neutrinos; Marek et al. 2006, astro-ph/0502161, Eqs. 2, 4, 5, 11):
+            //   TOV_POT (Case R, Eq. 4): dm_TOV/dr = 4 pi r^2 eps
+            //   CASE_A  (Eq. 11):        dm_eff/dr = 4 pi r^2 eps * Gamma, Gamma = sqrt(1 - 2 m_eff / r)
+            //   Eq. (2): dPhi_TOV/dr = ((eps + p) / n) * (m_eff + 4 pi r^3 p) / (r^2 * Gamma^2)
+            //   Newtonian hydrostatics dp/dr = -n * dPhi_TOV/dr = -(eps + p) * (m_eff + 4 pi r^3 p) / (r^2 * f)
+            //   Euclidean baryon mass dm_b/dr = 4 pi r^2 n (no 1/sqrt(f); p. 4 of astro-ph/0502161).
+            //   Note: nu(r) stored here is ONLY a post-hoc GR-analog diagnostic lapse proxy;
+            //   Newtonian-hydro effective-potential codes have NO metric lapse or GW redshift.
             (void)rp;
             double f = 1.0 - 2.0 * m / r;
             if (f <= 1e-6) f = 1e-6;
             double dm = (mode == "CASE_A") ? (4.0 * PI * r * r * eps * std::sqrt(f)) : (4.0 * PI * r * r * eps);
-            // In Euclidean Newtonian-hydro effective potential codes, conserved rest mass is int 4 pi r^2 n dr
             double dmb = 4.0 * PI * r * r * n;
             double dnu = 2.0 * (m + 4.0 * PI * r * r * r * p) / (r * r * f);
             double dp = -0.5 * (eps + p) * dnu;
@@ -671,39 +672,53 @@ double cowling_surface_res(const FineBg& bg, double omega, int l = 2) {
 //   BC2 (continuity of phi, phi' + 4pi rho xi_r with exterior r^{-l-1}):
 //       u4(R) + (l+1) u3(R) + 4 pi rho(R) u1(R) = 0!
 //       [CHECK: interior dPhi'/R^{l-1} + 4pi rho xi_r/R^{l-1} = -(l+1) dPhi/R^l!]
-double newt_det(const FineBg& bg, double omega, bool cowling, bool use_eff_bg_g = false, int l = 2) {
+enum class PertModel {
+    NEWT,       // Pure Newtonian background & hydrodynamics (rho_b inertia, Poisson 4*pi*delta rho_b)
+    EFF_NHYDRO, // Marek+2006 Eqs. (6)-(7) effective-potential: unmodified Newtonian hydro (rho_b inertia,
+                //   g_eff = dPhi_TOV/dr = ((eps+p)/rho_b)*g_GR, c_{s,N}^2 = Gamma*p/rho_b, Poisson 4*pi*delta rho_b)
+    EFF_ENTH    // Secondary diagnostic: relativistic-enthalpy inertia (eps+p), g_GR, c_{s,rel}^2 = Gamma*p/(eps+p),
+                //   Poisson source 4*pi*delta eps
+};
+
+double newt_det(const FineBg& bg, double omega, bool drop_dphi_ablation, PertModel pmodel = PertModel::NEWT, int l = 2) {
     int M_pts = 2 * bg.N;
     double L = l * (l + 1.0);
     double om2 = omega * omega;
-    // Note: if use_eff_bg_g is true, use effective gravitational acceleration g(r) = 0.5 * nu_p(r)
-    // and effective mass density rho = eps + p (for testing hydrostatic effective-potential background
-    // paired with Newtonian/monopole perturbations!).
-    auto get_rho_cs2 = [&](const BgSample& g) -> std::pair<double, double> {
+    // In Marek+2006 Eqs. (6)-(7), Phi_eff = Phi - Phibar + Phibar_TOV replaces only the
+    // angle-averaged (l=0) potential, so for l >= 1 modes delta Phi_eff = delta Phi != 0!
+    // Setting drop_dphi_ablation = true is a SYNTHETIC Cowling-like ablation only.
+    auto get_fluid = [&](const BgSample& g) -> std::array<double, 3> {
+        // returns {rho_inertia_and_poisson_source, cs2, grav_accel}
         double gam = bg.eos.Gamma;
-        if (use_eff_bg_g) {
-            // Consistent relativistic-enthalpy sound speed and Poisson source:
-            //   c_s^2 = dp/deps = Gamma * p / (eps + p), delta eps = delta p / c_s^2 = (eps + p) u2 / c_s^2
-            double rho_eff = g.eps + g.p;
-            double cs2 = (g.p > 0.0) ? (gam * g.p / rho_eff) : 1e-12;
-            return {rho_eff, cs2};
+        double r = g.r;
+        if (pmodel == PertModel::NEWT) {
+            double cs2 = (g.p > 0.0) ? (gam * g.p / g.n) : 1e-12;
+            return {g.n, cs2, g.m / (r * r)};
         }
-        double cs2 = (g.p > 0.0) ? (gam * g.p / g.n) : 1e-12;
-        return {g.n, cs2};
+        double f = std::max(1e-12, 1.0 - 2.0 * g.m / r);
+        double gGR = (g.m + 4.0 * PI * r * r * r * g.p) / (r * r * f);
+        if (pmodel == PertModel::EFF_NHYDRO) {
+            double cs2 = (g.p > 0.0) ? (gam * g.p / g.n) : 1e-12;
+            double g_eff = (g.n > 0.0) ? (gGR * (g.eps + g.p) / g.n) : gGR;
+            return {g.n, cs2, g_eff};
+        }
+        // PertModel::EFF_ENTH (secondary enthalpy-inertia diagnostic)
+        double rho_eff = g.eps + g.p;
+        double cs2 = (g.p > 0.0) ? (gam * g.p / rho_eff) : 1e-12;
+        return {rho_eff, cs2, gGR};
     };
 
     auto rhs = [&](const BgSample& g, const std::array<double, 4>& u) -> std::array<double, 4> {
         double r = g.r;
-        auto [rho, cs2] = get_rho_cs2(g);
-        double grav = use_eff_bg_g
-                          ? ((g.m + 4.0 * PI * r * r * r * g.p) / (r * r * std::max(1e-12, 1.0 - 2.0 * g.m / r)))
-                          : (g.m / (r * r));
-        double phi_term = cowling ? 0.0 : u[2];
-        double phip_term = cowling ? 0.0 : u[3];
+        auto [rho, cs2, grav] = get_fluid(g);
+        double phi_term = drop_dphi_ablation ? 0.0 : u[2];
+        double phip_term = drop_dphi_ablation ? 0.0 : u[3];
         // Exact Lagrangian continuity: Delta p / rho = r^l (u2 - grav/r * u1)
+        // Barotropic Euler: rho' chi + delta_rho * grav = 0 identically for all 3 PertModels.
         double u1p = -double(l + 1) / r * u[0] + (L / (r * om2)) * (u[1] + phi_term) - (r / cs2) * (u[1] - (grav / r) * u[0]);
         double u2p = -double(l) / r * u[1] + (om2 / r) * u[0] - phip_term / r;
-        double u3p = cowling ? 0.0 : (u[3] - double(l) * u[2]) / r;
-        double u4p = cowling ? 0.0 : (-double(l + 1) / r * u[3] + (L / r) * u[2] + (4.0 * PI * rho * r / cs2) * u[1]);
+        double u3p = drop_dphi_ablation ? 0.0 : (u[3] - double(l) * u[2]) / r;
+        double u4p = drop_dphi_ablation ? 0.0 : (-double(l + 1) / r * u[3] + (L / r) * u[2] + (4.0 * PI * rho * r / cs2) * u[1]);
         return {u1p, u2p, u3p, u4p};
     };
 
@@ -725,13 +740,11 @@ double newt_det(const FineBg& bg, double omega, bool cowling, bool use_eff_bg_g 
     };
 
     const BgSample& gs = bg.grid[M_pts - 2];
-    double g_surf = use_eff_bg_g
-                        ? ((gs.m + 4.0 * PI * gs.r * gs.r * gs.r * gs.p) / (gs.r * gs.r * std::max(1e-12, 1.0 - 2.0 * gs.m / gs.r)))
-                        : (gs.m / (gs.r * gs.r));
+    auto [rho_s, cs2_s, g_surf] = get_fluid(gs);
+    (void)cs2_s;
     double g_over_R = g_surf / gs.r;
-    double rho_s = gs.n;
 
-    if (cowling) {
+    if (drop_dphi_ablation) {
         auto u = integrate_u({1.0, om2 / double(l), 0.0, 0.0});
         double bc1 = u[1] - g_over_R * u[0];
         return bc1 / std::max(std::abs(u[1]) + std::abs(g_over_R * u[0]), 1e-30);
@@ -912,8 +925,8 @@ int main(int argc, char** argv) {
         FineBg bgN = build_tov_bg(eos, rhoc, N_std, "NEWT");
         // Rescale K if needed so C ~ 1e-3? No, pure Newtonian scales identically with sqrt(M/R^3)!
         double om_dyn = std::sqrt(bgN.M / (bgN.R * bgN.R * bgN.R));
-        double om_full = find_lowest_root([&](double w) { return newt_det(bgN, w, false, false, 2); }, 0.3 * om_dyn, 5.5 * om_dyn, 400);
-        double om_cow  = find_lowest_root([&](double w) { return newt_det(bgN, w, true, false, 2); },  0.4 * om_dyn, 6.0 * om_dyn, 400);
+        double om_full = find_lowest_root([&](double w) { return newt_det(bgN, w, false, PertModel::NEWT, 2); }, 0.3 * om_dyn, 5.5 * om_dyn, 400);
+        double om_cow  = find_lowest_root([&](double w) { return newt_det(bgN, w, true,  PertModel::NEWT, 2); }, 0.4 * om_dyn, 6.0 * om_dyn, 400);
         double ratio = om_cow / om_full;
         js << "    {\"Gamma\": " << gam << ", \"n_poly\": " << n_poly
            << ", \"w_full_over_omdyn\": " << om_full / om_dyn
@@ -953,20 +966,24 @@ int main(int argc, char** argv) {
         double f_Nf = 0.0, f_Nc = 0.0;
         if (okN) {
             double odN = std::sqrt(bgN.M / (bgN.R * bgN.R * bgN.R));
-            f_Nf = find_lowest_root([&](double w) { return newt_det(bgN, w, false, false, 2); }, 0.4 * odN, 3.0 * odN, 160, "B_Nf") * hz_conv;
-            f_Nc = find_lowest_root([&](double w) { return newt_det(bgN, w, true,  false, 2); }, 0.6 * odN, 3.5 * odN, 160, "B_Nc") * hz_conv;
+            f_Nf = find_lowest_root([&](double w) { return newt_det(bgN, w, false, PertModel::NEWT, 2); }, 0.4 * odN, 3.0 * odN, 160, "B_Nf") * hz_conv;
+            f_Nc = find_lowest_root([&](double w) { return newt_det(bgN, w, true,  PertModel::NEWT, 2); }, 0.6 * odN, 3.5 * odN, 160, "B_Nc") * hz_conv;
         }
-        double f_CA_mono = 0.0, f_CA_mult = 0.0;
+        double f_CA_Nh = 0.0, f_CA_Nh_abl = 0.0, f_CA_En = 0.0, f_CA_En_abl = 0.0;
         if (okCA) {
             double odCA = std::sqrt(bgCA.M / (bgCA.R * bgCA.R * bgCA.R));
-            f_CA_mono = find_lowest_root([&](double w) { return newt_det(bgCA, w, true,  true, 2); }, 0.6 * odCA, 3.5 * odCA, 160, "B_CA_mono") * hz_conv;
-            f_CA_mult = find_lowest_root([&](double w) { return newt_det(bgCA, w, false, true, 2); }, 0.4 * odCA, 3.0 * odCA, 160, "B_CA_mult") * hz_conv;
+            f_CA_Nh     = find_lowest_root([&](double w) { return newt_det(bgCA, w, false, PertModel::EFF_NHYDRO, 2); }, 0.4 * odCA, 4.2 * odCA, 200, "B_CA_Nh") * hz_conv;
+            f_CA_Nh_abl = find_lowest_root([&](double w) { return newt_det(bgCA, w, true,  PertModel::EFF_NHYDRO, 2); }, 0.6 * odCA, 4.6 * odCA, 200, "B_CA_Nh_abl") * hz_conv;
+            f_CA_En     = find_lowest_root([&](double w) { return newt_det(bgCA, w, false, PertModel::EFF_ENTH,   2); }, 0.4 * odCA, 3.2 * odCA, 160, "B_CA_En") * hz_conv;
+            f_CA_En_abl = find_lowest_root([&](double w) { return newt_det(bgCA, w, true,  PertModel::EFF_ENTH,   2); }, 0.6 * odCA, 3.6 * odCA, 160, "B_CA_En_abl") * hz_conv;
         }
-        double f_TP_mono = 0.0, f_TP_mult = 0.0;
+        double f_TP_Nh = 0.0, f_TP_Nh_abl = 0.0, f_TP_En = 0.0, f_TP_En_abl = 0.0;
         if (okTP) {
             double odTP = std::sqrt(bgTP.M / (bgTP.R * bgTP.R * bgTP.R));
-            f_TP_mono = find_lowest_root([&](double w) { return newt_det(bgTP, w, true,  true, 2); }, 0.6 * odTP, 3.5 * odTP, 160, "B_TP_mono") * hz_conv;
-            f_TP_mult = find_lowest_root([&](double w) { return newt_det(bgTP, w, false, true, 2); }, 0.4 * odTP, 3.0 * odTP, 160, "B_TP_mult") * hz_conv;
+            f_TP_Nh     = find_lowest_root([&](double w) { return newt_det(bgTP, w, false, PertModel::EFF_NHYDRO, 2); }, 0.4 * odTP, 4.2 * odTP, 200, "B_TP_Nh") * hz_conv;
+            f_TP_Nh_abl = find_lowest_root([&](double w) { return newt_det(bgTP, w, true,  PertModel::EFF_NHYDRO, 2); }, 0.6 * odTP, 4.6 * odTP, 200, "B_TP_Nh_abl") * hz_conv;
+            f_TP_En     = find_lowest_root([&](double w) { return newt_det(bgTP, w, false, PertModel::EFF_ENTH,   2); }, 0.4 * odTP, 3.2 * odTP, 160, "B_TP_En") * hz_conv;
+            f_TP_En_abl = find_lowest_root([&](double w) { return newt_det(bgTP, w, true,  PertModel::EFF_ENTH,   2); }, 0.6 * odTP, 3.6 * odTP, 160, "B_TP_En_abl") * hz_conv;
         }
 
         js << "    {\"rho_b_c\": " << rhoc
@@ -992,22 +1009,32 @@ int main(int argc, char** argv) {
            << ", \"f_GR_Hz\": " << f_gr
            << ", \"tau_GW_ms\": " << tau_gw_ms
            << ", \"f_Cow_Hz\": " << f_cow
-           << ", \"f_CA_mono_Hz\": " << (okCA ? f_CA_mono : -1.0)
-           << ", \"f_CA_mult_Hz\": " << (okCA ? f_CA_mult : -1.0)
-           << ", \"f_CA_mono_red_Hz\": " << (okCA ? f_CA_mono * bgCA.alpha_m_avg : -1.0)
-           << ", \"f_CA_mult_red_Hz\": " << (okCA ? f_CA_mult * bgCA.alpha_m_avg : -1.0)
+           << ", \"f_CA_Nhydro_Hz\": " << (okCA ? f_CA_Nh : -1.0)
+           << ", \"f_CA_Nhydro_lapse_diag_Hz\": " << (okCA ? f_CA_Nh * bgCA.alpha_m_avg : -1.0)
+           << ", \"f_CA_Nhydro_no_dPhi_ablation_Hz\": " << (okCA ? f_CA_Nh_abl : -1.0)
+           << ", \"f_CA_enth_Hz\": " << (okCA ? f_CA_En : -1.0)
+           << ", \"f_CA_enth_lapse_diag_Hz\": " << (okCA ? f_CA_En * bgCA.alpha_m_avg : -1.0)
+           << ", \"f_CA_enth_no_dPhi_ablation_Hz\": " << (okCA ? f_CA_En_abl : -1.0)
+           << ", \"alpha_CA_c\": " << (okCA ? bgCA.alpha_c : -1.0)
+           << ", \"alpha_CA_s\": " << (okCA ? bgCA.alpha_s : -1.0)
            << ", \"alpha_CA_m_avg\": " << (okCA ? bgCA.alpha_m_avg : -1.0)
-           << ", \"f_TP_mono_Hz\": " << (okTP ? f_TP_mono : -1.0)
-           << ", \"f_TP_mult_Hz\": " << (okTP ? f_TP_mult : -1.0)
+           << ", \"f_TP_Nhydro_Hz\": " << (okTP ? f_TP_Nh : -1.0)
+           << ", \"f_TP_Nhydro_no_dPhi_ablation_Hz\": " << (okTP ? f_TP_Nh_abl : -1.0)
+           << ", \"f_TP_enth_Hz\": " << (okTP ? f_TP_En : -1.0)
+           << ", \"f_TP_enth_no_dPhi_ablation_Hz\": " << (okTP ? f_TP_En_abl : -1.0)
            << ", \"f_N_full_Hz\": " << (okN ? f_Nf : -1.0)
            << ", \"f_N_cow_Hz\": " << (okN ? f_Nc : -1.0)
            << ", \"bias_Cow_pct\": " << 100.0 * (f_cow / f_gr - 1.0)
-           << ", \"bias_CA_mono_pct\": " << (okCA ? 100.0 * (f_CA_mono / f_gr - 1.0) : -999.0)
-           << ", \"bias_CA_mult_pct\": " << (okCA ? 100.0 * (f_CA_mult / f_gr - 1.0) : -999.0)
-           << ", \"bias_CA_mono_red_pct\": " << (okCA ? 100.0 * (f_CA_mono * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
-           << ", \"bias_CA_mult_red_pct\": " << (okCA ? 100.0 * (f_CA_mult * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
-           << ", \"bias_TP_mono_pct\": " << (okTP ? 100.0 * (f_TP_mono / f_gr - 1.0) : -999.0)
-           << ", \"bias_TP_mult_pct\": " << (okTP ? 100.0 * (f_TP_mult / f_gr - 1.0) : -999.0)
+           << ", \"bias_CA_Nhydro_pct\": " << (okCA ? 100.0 * (f_CA_Nh / f_gr - 1.0) : -999.0)
+           << ", \"bias_CA_Nhydro_lapse_diag_pct\": " << (okCA ? 100.0 * (f_CA_Nh * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
+           << ", \"bias_CA_Nhydro_no_dPhi_ablation_pct\": " << (okCA ? 100.0 * (f_CA_Nh_abl / f_gr - 1.0) : -999.0)
+           << ", \"bias_CA_enth_pct\": " << (okCA ? 100.0 * (f_CA_En / f_gr - 1.0) : -999.0)
+           << ", \"bias_CA_enth_lapse_diag_pct\": " << (okCA ? 100.0 * (f_CA_En * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
+           << ", \"bias_CA_enth_no_dPhi_ablation_pct\": " << (okCA ? 100.0 * (f_CA_En_abl / f_gr - 1.0) : -999.0)
+           << ", \"bias_TP_Nhydro_pct\": " << (okTP ? 100.0 * (f_TP_Nh / f_gr - 1.0) : -999.0)
+           << ", \"bias_TP_Nhydro_no_dPhi_ablation_pct\": " << (okTP ? 100.0 * (f_TP_Nh_abl / f_gr - 1.0) : -999.0)
+           << ", \"bias_TP_enth_pct\": " << (okTP ? 100.0 * (f_TP_En / f_gr - 1.0) : -999.0)
+           << ", \"bias_TP_enth_no_dPhi_ablation_pct\": " << (okTP ? 100.0 * (f_TP_En_abl / f_gr - 1.0) : -999.0)
            << ", \"bias_N_full_pct\": " << (okN ? 100.0 * (f_Nf / f_gr - 1.0) : -999.0)
            << ", \"bias_N_cow_pct\": "  << (okN ? 100.0 * (f_Nc / f_gr - 1.0) : -999.0)
            << ", \"dR_CA_pct\": " << (okCA ? 100.0 * (bgCA.R / bgGR.R - 1.0) : -999.0)
@@ -1018,101 +1045,111 @@ int main(int argc, char** argv) {
     js << "  ],\n";
 
     // =====================================================================
-    // PART C: Realistic hot-to-cold PNS contraction track (fixed Mb = 1.55 M_sun,
-    //         soft hot envelope Gamma=1.5 -> stiff cold Gamma=2.5, R: 45 km -> 12 km!)
-    //         Explicitly tagged as relativistic stellar-sequence track, NOT 3D hydro!
+    // PART C: Strictly static, time-independent parametric (Gamma, R_GR)
+    //         single-polytrope benchmark grid at reference M_b = 1.55 M_sun.
+    //         NO t_pb timestamps, NO time evolution, NO simulated CCSN profile!
     // =====================================================================
     double target_Mb = 1.55;
-    std::vector<std::pair<double, double>> track_specs = {
-        // (t_pb_s, Gamma_eff) -- cooling/contracting sequence (K chosen so R tracks PNS!)
-        {0.05, 1.48}, {0.10, 1.55}, {0.20, 1.65}, {0.35, 1.78},
-        {0.55, 1.92}, {0.80, 2.05}, {1.20, 2.18}, {1.80, 2.30},
-        {2.50, 2.40}, {3.50, 2.48}
-    };
-    std::vector<double> track_R_km = {46.0, 38.0, 31.0, 25.5, 21.5, 18.5, 16.0, 14.3, 13.1, 12.2};
-    js << "  \"pns_contraction_track\": [\n";
-    for (size_t idx = 0; idx < track_specs.size(); ++idx) {
-        double t_pb = track_specs[idx].first;
-        double gam = track_specs[idx].second;
-        std::cerr << "[C] t=" << t_pb << " G=" << gam << "\n";
-        double R_tgt = track_R_km[idx] / G_MSUN_KM;
-        // Find (K, rhoc) giving (Mb = target_Mb, R = R_tgt) in GR!
-        // First fix trial K0 = 1.0, scale K -> K * s^2? Actually for fixed Gamma, polytrope scales with L_s = K^{1/(2(Gamma-1))}:
-        //   M -> L_s * M, R -> L_s * R, rho_b -> L_s^{-2} * rho_b!
-        // So pick dimensionless K0 = 1.0, tune rhoc so C = M/R matches target_Mb / R_tgt (exact 1D bisection!), then rescale K!
-        double C_tgt = target_Mb / R_tgt;
-        Polytrope eos0{1.0, gam};
-        auto c_err = [&](double rh0) {
-            FineBg b = build_tov_bg(eos0, rh0, 300, "GR");
-            return b.Mb / b.R - C_tgt;
-        };
-        double lo = 1e-4, hi = 0.08;
-        // Find bracket where c_err crosses 0
-        double flo = c_err(lo);
-        while (flo > 0.0 && lo > 1e-12) { lo *= 0.25; flo = c_err(lo); }
-        double fhi = c_err(hi);
-        while (fhi < 0.0 && hi < 2.0) { hi *= 1.3; fhi = c_err(hi); }
-        for (int it = 0; it < 45; ++it) {
-            double mid = 0.5 * (lo + hi);
-            double fm = c_err(mid);
-            if (flo * fm <= 0.0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
-            if (hi - lo < 1e-10 * mid) break;
+    std::vector<double> grid_gammas = {1.75, 2.00, 2.25, 2.50};
+    std::vector<double> grid_R_km = {30.0, 20.0, 15.0};
+    js << "  \"parametric_static_grid_meta\": {\n"
+       << "    \"is_time_dependent\": false,\n"
+       << "    \"target_Mb_Msun\": " << target_Mb << ",\n"
+       << "    \"Gammas\": [1.75, 2.0, 2.25, 2.5],\n"
+       << "    \"R_gr_km_values\": [30.0, 20.0, 15.0],\n"
+       << "    \"description\": \"Static time-independent single-polytrope benchmark grid (NOT a CCSN simulation or time evolution)\"\n"
+       << "  },\n";
+    js << "  \"parametric_static_grid_Mb1p55\": [\n";
+    size_t total_grid = grid_gammas.size() * grid_R_km.size();
+    size_t gidx = 0;
+    for (double gam : grid_gammas) {
+        for (double R_km_tgt : grid_R_km) {
+            std::cerr << "[C] Gamma=" << gam << " R=" << R_km_tgt << "km\n";
+            double R_tgt = R_km_tgt / G_MSUN_KM;
+            double C_tgt = target_Mb / R_tgt;
+            Polytrope eos0{1.0, gam};
+            auto c_err = [&](double rh0) {
+                FineBg b = build_tov_bg(eos0, rh0, 300, "GR");
+                return b.Mb / b.R - C_tgt;
+            };
+            double lo = 1e-4, hi = 0.08;
+            double flo = c_err(lo);
+            while (flo > 0.0 && lo > 1e-12) { lo *= 0.25; flo = c_err(lo); }
+            double fhi = c_err(hi);
+            while (fhi < 0.0 && hi < 2.0) { hi *= 1.3; fhi = c_err(hi); }
+            for (int it = 0; it < 45; ++it) {
+                double mid = 0.5 * (lo + hi);
+                double fm = c_err(mid);
+                if (flo * fm <= 0.0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+                if (hi - lo < 1e-10 * mid) break;
+            }
+            double rh0 = 0.5 * (lo + hi);
+            FineBg b0 = build_tov_bg(eos0, rh0, 300, "GR");
+            double Ls = target_Mb / b0.Mb;
+            double K_phys = std::pow(Ls, 2.0 * (gam - 1.0));
+            double rhoc_phys = rh0 / (Ls * Ls);
+            Polytrope eosP{K_phys, gam};
+            FineBg bgGR = build_tov_bg(eosP, rhoc_phys, N_std, "GR");
+            double om_dyn = std::sqrt(bgGR.M / (bgGR.R * bgGR.R * bgGR.R));
+            double om_cow = find_lowest_root([&](double w) { return cowling_surface_res(bgGR, w, 2); }, 0.8 * om_dyn, 3.2 * om_dyn, 160, "C_cow");
+            auto [om_gr_r, om_gr_i] = find_gr_qnm(bgGR, om_cow, 2);
+            auto [okCA, bgCA, mbMaxCA] = match_baryonic_mass(eosP, bgGR.Mb, rhoc_phys, N_std, "CASE_A");
+            auto [okN,  bgN,  mbMaxN]  = match_baryonic_mass(eosP, bgGR.Mb, rhoc_phys, N_std, "NEWT");
+            (void)mbMaxCA; (void)mbMaxN;
+            double f_gr = om_gr_r * hz_conv;
+            double f_cow = om_cow * hz_conv;
+            double f_CA_Nh = -1.0, f_CA_Nh_abl = -1.0, f_CA_En = -1.0, f_CA_En_abl = -1.0, f_N_full = -1.0;
+            if (okCA) {
+                double odCA = std::sqrt(bgCA.M / (bgCA.R * bgCA.R * bgCA.R));
+                f_CA_Nh     = find_lowest_root([&](double w) { return newt_det(bgCA, w, false, PertModel::EFF_NHYDRO, 2); }, 0.4 * odCA, 4.2 * odCA, 200, "C_CA_Nh") * hz_conv;
+                f_CA_Nh_abl = find_lowest_root([&](double w) { return newt_det(bgCA, w, true,  PertModel::EFF_NHYDRO, 2); }, 0.6 * odCA, 4.6 * odCA, 200, "C_CA_Nh_abl") * hz_conv;
+                f_CA_En     = find_lowest_root([&](double w) { return newt_det(bgCA, w, false, PertModel::EFF_ENTH,   2); }, 0.4 * odCA, 3.2 * odCA, 160, "C_CA_En") * hz_conv;
+                f_CA_En_abl = find_lowest_root([&](double w) { return newt_det(bgCA, w, true,  PertModel::EFF_ENTH,   2); }, 0.6 * odCA, 3.6 * odCA, 160, "C_CA_En_abl") * hz_conv;
+            }
+            if (okN) {
+                double odN = std::sqrt(bgN.M / (bgN.R * bgN.R * bgN.R));
+                f_N_full = find_lowest_root([&](double w) { return newt_det(bgN, w, false, PertModel::NEWT, 2); }, 0.4 * odN, 3.2 * odN, 160, "C_N_full") * hz_conv;
+            }
+            double tau_ms = 1000.0 / (om_gr_i * 2.0 * PI * hz_conv);
+            double rho_bar_norm = std::sqrt(bgGR.M / std::pow(bgGR.R * G_MSUN_KM, 3.0));
+            double surf_grav_norm = bgGR.M / std::pow(bgGR.R * G_MSUN_KM, 2.0);
+            ++gidx;
+            js << "    {\"Gamma\": " << gam
+               << ", \"R_target_km\": " << R_km_tgt
+               << ", \"K_geom\": " << K_phys
+               << ", \"M_gr\": " << bgGR.M
+               << ", \"Mb\": " << bgGR.Mb
+               << ", \"R_gr_km\": " << bgGR.R * G_MSUN_KM
+               << ", \"C_gr\": " << bgGR.C
+               << ", \"alpha_c\": " << bgGR.alpha_c
+               << ", \"alpha_s\": " << bgGR.alpha_s
+               << ", \"alpha_m_avg\": " << bgGR.alpha_m_avg
+               << ", \"alpha_CA_c\": " << (okCA ? bgCA.alpha_c : -1.0)
+               << ", \"alpha_CA_s\": " << (okCA ? bgCA.alpha_s : -1.0)
+               << ", \"alpha_CA_m_avg\": " << (okCA ? bgCA.alpha_m_avg : -1.0)
+               << ", \"sqrt_M_over_R3_km_m32\": " << rho_bar_norm
+               << ", \"M_over_R2_km_m2\": " << surf_grav_norm
+               << ", \"matched_CA\": " << (okCA ? "true" : "false")
+               << ", \"f_GR_Hz\": " << f_gr
+               << ", \"tau_GW_ms\": " << tau_ms
+               << ", \"f_Cow_Hz\": " << f_cow
+               << ", \"f_CA_Nhydro_Hz\": " << f_CA_Nh
+               << ", \"f_CA_Nhydro_lapse_diag_Hz\": " << (okCA ? f_CA_Nh * bgCA.alpha_m_avg : -1.0)
+               << ", \"f_CA_Nhydro_no_dPhi_ablation_Hz\": " << f_CA_Nh_abl
+               << ", \"f_CA_enth_Hz\": " << f_CA_En
+               << ", \"f_CA_enth_lapse_diag_Hz\": " << (okCA ? f_CA_En * bgCA.alpha_m_avg : -1.0)
+               << ", \"f_CA_enth_no_dPhi_ablation_Hz\": " << f_CA_En_abl
+               << ", \"f_N_full_Hz\": " << f_N_full
+               << ", \"bias_Cow_pct\": " << 100.0 * (f_cow / f_gr - 1.0)
+               << ", \"bias_CA_Nhydro_pct\": " << (okCA ? 100.0 * (f_CA_Nh / f_gr - 1.0) : -999.0)
+               << ", \"bias_CA_Nhydro_lapse_diag_pct\": " << (okCA ? 100.0 * (f_CA_Nh * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
+               << ", \"bias_CA_Nhydro_no_dPhi_ablation_pct\": " << (okCA ? 100.0 * (f_CA_Nh_abl / f_gr - 1.0) : -999.0)
+               << ", \"bias_CA_enth_pct\": " << (okCA ? 100.0 * (f_CA_En / f_gr - 1.0) : -999.0)
+               << ", \"bias_CA_enth_lapse_diag_pct\": " << (okCA ? 100.0 * (f_CA_En * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
+               << ", \"bias_CA_enth_no_dPhi_ablation_pct\": " << (okCA ? 100.0 * (f_CA_En_abl / f_gr - 1.0) : -999.0)
+               << ", \"bias_N_full_pct\": " << (okN ? 100.0 * (f_N_full / f_gr - 1.0) : -999.0)
+               << "}" << (gidx < total_grid ? "," : "") << "\n";
         }
-        double rh0 = 0.5 * (lo + hi);
-        FineBg b0 = build_tov_bg(eos0, rh0, 300, "GR");
-        double Ls = target_Mb / b0.Mb;
-        double K_phys = std::pow(Ls, 2.0 * (gam - 1.0));
-        double rhoc_phys = rh0 / (Ls * Ls);
-        Polytrope eosP{K_phys, gam};
-        FineBg bgGR = build_tov_bg(eosP, rhoc_phys, N_std, "GR");
-        double om_dyn = std::sqrt(bgGR.M / (bgGR.R * bgGR.R * bgGR.R));
-        double om_cow = find_lowest_root([&](double w) { return cowling_surface_res(bgGR, w, 2); }, 0.9 * om_dyn, 3.2 * om_dyn, 160);
-        auto [om_gr_r, om_gr_i] = find_gr_qnm(bgGR, om_cow, 2);
-        auto [okCA, bgCA, mbMaxCA] = match_baryonic_mass(eosP, bgGR.Mb, rhoc_phys, N_std, "CASE_A");
-        auto [okN,  bgN,  mbMaxN]  = match_baryonic_mass(eosP, bgGR.Mb, rhoc_phys, N_std, "NEWT");
-        (void)mbMaxCA; (void)mbMaxN;
-        double f_gr = om_gr_r * hz_conv;
-        double f_cow = om_cow * hz_conv;
-        double f_CA_mono = -1.0, f_CA_mult = -1.0, f_N_full = -1.0;
-        if (okCA) {
-            double odCA = std::sqrt(bgCA.M / (bgCA.R * bgCA.R * bgCA.R));
-            f_CA_mono = find_lowest_root([&](double w) { return newt_det(bgCA, w, true,  true, 2); }, 0.6 * odCA, 3.5 * odCA, 160, "C_CA_mono") * hz_conv;
-            f_CA_mult = find_lowest_root([&](double w) { return newt_det(bgCA, w, false, true, 2); }, 0.4 * odCA, 3.2 * odCA, 160, "C_CA_mult") * hz_conv;
-        }
-        if (okN) {
-            double odN = std::sqrt(bgN.M / (bgN.R * bgN.R * bgN.R));
-            f_N_full = find_lowest_root([&](double w) { return newt_det(bgN, w, false, false, 2); }, 0.4 * odN, 3.2 * odN, 160, "C_N_full") * hz_conv;
-        }
-        double tau_ms = 1000.0 / (om_gr_i * 2.0 * PI * hz_conv);
-        double rho_bar_norm = std::sqrt(bgGR.M / std::pow(bgGR.R * G_MSUN_KM, 3.0));
-        double surf_grav_norm = bgGR.M / std::pow(bgGR.R * G_MSUN_KM, 2.0);
-        js << "    {\"t_pb_s\": " << t_pb
-           << ", \"Gamma_eff\": " << gam
-           << ", \"K_geom\": " << K_phys
-           << ", \"M_gr\": " << bgGR.M
-           << ", \"Mb\": " << bgGR.Mb
-           << ", \"R_gr_km\": " << bgGR.R * G_MSUN_KM
-           << ", \"C_gr\": " << bgGR.C
-           << ", \"alpha_s\": " << bgGR.alpha_s
-           << ", \"alpha_m_avg\": " << bgGR.alpha_m_avg
-           << ", \"sqrt_M_over_R3_km_m32\": " << rho_bar_norm
-           << ", \"M_over_R2_km_m2\": " << surf_grav_norm
-           << ", \"matched_CA\": " << (okCA ? "true" : "false")
-           << ", \"f_GR_Hz\": " << f_gr
-           << ", \"tau_GW_ms\": " << tau_ms
-           << ", \"f_Cow_Hz\": " << f_cow
-           << ", \"f_CA_mono_Hz\": " << f_CA_mono
-           << ", \"f_CA_mult_Hz\": " << f_CA_mult
-           << ", \"f_CA_mono_red_Hz\": " << (okCA ? f_CA_mono * bgCA.alpha_m_avg : -1.0)
-           << ", \"f_CA_mult_red_Hz\": " << (okCA ? f_CA_mult * bgCA.alpha_m_avg : -1.0)
-           << ", \"f_N_full_Hz\": " << f_N_full
-           << ", \"bias_Cow_pct\": " << 100.0 * (f_cow / f_gr - 1.0)
-           << ", \"bias_CA_mono_pct\": " << (okCA ? 100.0 * (f_CA_mono / f_gr - 1.0) : -999.0)
-           << ", \"bias_CA_mult_pct\": " << (okCA ? 100.0 * (f_CA_mult / f_gr - 1.0) : -999.0)
-           << ", \"bias_CA_mono_red_pct\": " << (okCA ? 100.0 * (f_CA_mono * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
-           << ", \"bias_CA_mult_red_pct\": " << (okCA ? 100.0 * (f_CA_mult * bgCA.alpha_m_avg / f_gr - 1.0) : -999.0)
-           << ", \"bias_N_full_pct\": " << (okN ? 100.0 * (f_N_full / f_gr - 1.0) : -999.0)
-           << "}" << (idx + 1 < track_specs.size() ? "," : "") << "\n";
     }
     js << "  ],\n";
 

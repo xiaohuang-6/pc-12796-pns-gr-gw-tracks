@@ -18,8 +18,10 @@ Certifies:
        - Exact Schwarzschild isotropic sqrt(alpha / phi^4) = sqrt(1 - u) / (1 + u)^(5/2),
        - Exact areal-Schwarzschild N_inf / N_Newt = (1 - 2C)^(1/4) at fixed T_inf!
   2. Exact 80-dps Arb verification of the 15-20% kinematic reduction window
-     (C in [0.09, 0.14], exact MJM 2013 G15=920 Hz vs M15=1100 Hz [+19.6%]
-     vs N15=510 Hz [-44.6%]!).
+Note: In MJM (2013), model M15 uses the Marek et al. (2006) effective
+potential Phi_eff = Phi - Phibar + Phibar_TOV (retaining delta Phi_{l=2}),
+so the +19.57% shift (1100 vs 920 Hz) reflects omitted relativistic
+kinematics in buoyancy/g-mode frequencies, NOT setting delta Phi_{l=2} = 0.
   3. Exact SymPy + 80-dps Arb 2x2 avoided-crossing Hamiltonian (g_1 <-> f):
      eigenvalues lambda_pm, minimum gap Delta f_min = 2|V|, mixing angle
      tan(2 theta) = 2|V|/delta, avoided-crossing epoch shift from frequency bias
@@ -32,7 +34,8 @@ import os
 import pathlib
 
 if not __debug__ or (os.environ.get("PYTHONOPTIMIZE", "0") not in ("", "0")):
-    raise SystemExit("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.")
+    __import__("sys").stderr.write("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.\n")
+    raise SystemExit(2)
 
 import sympy as sp
 from flint import arb, ctx

@@ -11,7 +11,8 @@ import pathlib
 import re
 
 if not __debug__ or (os.environ.get("PYTHONOPTIMIZE", "0") not in ("", "0")):
-    raise SystemExit("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.")
+    __import__("sys").stderr.write("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.\n")
+    raise SystemExit(2)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORBIDDEN_EXTS = {".pdf", ".tex", ".pyc", ".pyo", ".o", ".so", ".a", ".aux", ".bbl"}

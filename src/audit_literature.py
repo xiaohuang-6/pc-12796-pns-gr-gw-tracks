@@ -15,7 +15,8 @@ import os
 import pathlib
 
 if not __debug__ or (os.environ.get("PYTHONOPTIMIZE", "0") not in ("", "0")):
-    raise SystemExit("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.")
+    __import__("sys").stderr.write("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.\n")
+    raise SystemExit(2)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -79,7 +80,7 @@ def run_audit():
         "AUD-03", "1210.6984", "Sec. 4.3.2 (p. 10 PNG)",
         "Model M15 (1100 Hz) vs G15 (920 Hz) median GW frequency shift (%)",
         20.0, mjm_m15_pct, 0.05,
-        "Exact ratio 1100/920 - 1 = +19.57% matches printed '+20%'; also aligns with our CA_mR track (+17.5% to +21.3% for t=0.35-3.50 s).",
+        "Exact ratio 1100/920 - 1 = +19.57% matches printed '+20%'. Note: M15 uses Marek+2006 Eqs. (6)-(7) (retaining delta Phi_{l=2}); shift arises from omitted relativistic kinematics in buoyancy/g-mode frequencies, NOT from setting delta Phi_{l=2} = 0.",
     )
 
     # AUD-04: MJM 2013 (1210.6984 p. 10 PNG) N15 vs G15 median frequency bias: printed "-44%"
@@ -88,27 +89,30 @@ def run_audit():
         "AUD-04", "1210.6984", "Sec. 4.3.2 (p. 10 PNG)",
         "Model N15 (510 Hz) vs G15 (920 Hz) median GW frequency shift (%)",
         -44.0, mjm_n15_pct, 0.05,
-        "Exact ratio 510/920 - 1 = -44.57% matches printed '-44%'; aligns with Newtonian track (-43.0% at t=0.10 s, -54.2% at t=0.05 s).",
+        "Exact ratio 510/920 - 1 = -44.57% matches printed '-44%'; static Gamma=2, K=100 Newtonian f-mode sweep spans -5.4% (C=0.028) to -56.4% (C=0.233) at matched M_b.",
     )
 
-    # AUD-05: Janka 2025 Annual Review (2502.14836 Sec. 3.2.5) "~20%" overestimation
-    ca_mr_late = [r["bias_CA_mono_red_pct"] for r in cpp["pns_contraction_track"] if r["t_pb_s"] >= 0.35]
-    mean_ca_mr = sum(ca_mr_late) / len(ca_mr_late)
+    # AUD-05: Janka 2025 Annual Review (2502.14836 Sec. 3.2.5, citing Ref. 305 = MJM 2013) "~20%" overestimation
+    # Compare HONESTLY against unredshifted Marek+2006 Eqs. (6)-(7) Case A (CA_Nhydro, delta Phi retained)
+    # mean bias across the ENTIRE static Gamma=2, K=100 compactness sweep (no cherry-picked time window, no post-hoc lapse!).
+    g2_rows = cpp["gr_compactness_sweep_G2_K100"]
+    ca_nh_all = [r["bias_CA_Nhydro_pct"] for r in g2_rows if r["matched_CA"]]
+    mean_ca_nh = sum(ca_nh_all) / len(ca_nh_all)
     add_check(
-        "AUD-05", "2502.14836", "Sec. 3.2.5",
-        "Effective-potential frequency overestimation (~20%) vs our lapse-redshifted monopole Case A mean (t=0.35-3.50 s)",
-        20.0, mean_ca_mr, 0.05,
-        "Consistent with Janka 2025 (~20%), whereas unredshifted CA_mono reaches +37.8% to +63.1% and CA_mult_red drops to -3.7% to -2.3%.",
+        "AUD-05", "2502.14836", "Sec. 3.2.5 (citing Ref. 305 = MJM 2013)",
+        "Effective-potential frequency overestimation (~20%) vs full Gamma=2, K=100 unredshifted CA_Nhydro (Eqs. 6-7, delta Phi kept) mean",
+        20.0, mean_ca_nh, 0.05,
+        f"Unredshifted CA_Nhydro static polytropic f-mode bias spans {min(ca_nh_all):+.2f}% to {max(ca_nh_all):+.2f}% (mean {mean_ca_nh:+.2f}%) across C={g2_rows[0]['C_gr']:.3f}-{g2_rows[-1]['C_gr']:.3f}; dynamically flagged because static global f-modes vary strongly with compactness/EOS and differ from MJM 2013's surface buoyancy/g-mode comparison.",
     )
 
     # AUD-06: Sotani, Kotake & Takiwaki 2020 (2009.05206 Abstract) "~20%" Cowling accuracy
-    cow_late = [r["bias_Cow_pct"] for r in cpp["pns_contraction_track"] if r["t_pb_s"] >= 0.35]
-    mean_cow = sum(cow_late) / len(cow_late)
+    cow_all = [r["bias_Cow_pct"] for r in g2_rows]
+    mean_cow = sum(cow_all) / len(cow_all)
     add_check(
         "AUD-06", "2009.05206", "Abstract",
-        "Relativistic Cowling f-mode overestimation (~20%) vs our exact DL85-vs-Cowling track mean (t=0.35-3.50 s)",
+        "Relativistic Cowling f-mode overestimation (~20%) vs full Gamma=2, K=100 DL85-vs-Cowling sweep mean",
         20.0, mean_cow, 0.20,
-        "Track spans +11.4% (t=0.05 s) to +23.5% (t=1.20 s); Gamma=2 sweep spans +9.3% (C=0.233) to +31.9% (C=0.028) — flagged for compactness dependence.",
+        f"Static Gamma=2, K=100 sweep spans {min(cow_all):+.2f}% (C={g2_rows[-1]['C_gr']:.3f}) to {max(cow_all):+.2f}% (C={g2_rows[0]['C_gr']:.3f}); mean={mean_cow:+.2f}%.",
     )
 
     # AUD-07: Sotani+2021 (2110.03131 Eq. 3) vs Sotani+2025 (2509.19724 Eq. 1) identical Cowling fit check

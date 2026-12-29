@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-30-test adversarial tamper, refusal, and mathematical-invariant suite for PC-12796.
+36-test adversarial tamper, refusal, Revision-1 regression, and mathematical-invariant suite for PC-12796.
 Every tamper mutation runs inside an isolated TemporaryDirectory copy so the
 live repository is never modified.
 """
@@ -14,7 +14,8 @@ import sys
 import tempfile
 
 if not __debug__ or (os.environ.get("PYTHONOPTIMIZE", "0") not in ("", "0")):
-    raise SystemExit("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.")
+    __import__("sys").stderr.write("ERROR: Python optimization (-O / PYTHONOPTIMIZE) is refused.\n")
+    raise SystemExit(2)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -28,10 +29,12 @@ def run_cmd(cmd, cwd, env=None):
     return subprocess.run(cmd, cwd=cwd, env=e, capture_output=True, text=True, timeout=60)
 
 
-def expect_fail(name, cmd, cwd, env=None):
+def expect_fail(name, cmd, cwd, env=None, expected_rc=None):
     r = run_cmd(cmd, cwd=cwd, env=env)
     if r.returncode == 0:
         raise AssertionError(f"TAMPER_NOT_REJECTED [{name}]: command unexpectedly exited 0!")
+    if expected_rc is not None and r.returncode != expected_rc:
+        raise AssertionError(f"UNEXPECTED_RC [{name}]: got {r.returncode}, expected {expected_rc}!")
     return f"PASS {name} (rc={r.returncode})"
 
 
@@ -60,10 +63,10 @@ def run_suite():
         "src/audit_literature.py",
         "src/build_manifest.py",
     ], 1):
-        results.append(expect_fail(f"T{idx:02d}_optO_{pathlib.Path(scr).stem}", [sys.executable, "-O", "-B", scr, "--verify"], ROOT))
+        results.append(expect_fail(f"T{idx:02d}_optO_{pathlib.Path(scr).stem}", [sys.executable, "-O", "-B", scr, "--verify"], ROOT, expected_rc=2))
 
-    results.append(expect_fail("T08_PYTHONOPTIMIZE_env", [sys.executable, "-B", "src/prove_theorem_1.py", "--verify"], ROOT, {"PYTHONOPTIMIZE": "1"}))
-    results.append(expect_fail("T09_verify_sh_PYTHONOPTIMIZE", ["bash", "verify.sh"], ROOT, {"PYTHONOPTIMIZE": "1"}))
+    results.append(expect_fail("T08_PYTHONOPTIMIZE_env", [sys.executable, "-B", "src/prove_theorem_1.py", "--verify"], ROOT, {"PYTHONOPTIMIZE": "1"}, expected_rc=2))
+    results.append(expect_fail("T09_verify_sh_PYTHONOPTIMIZE", ["bash", "verify.sh"], ROOT, {"PYTHONOPTIMIZE": "1"}, expected_rc=2))
 
     # 10-12: Manifest SHA-256 tamper & forbidden files & leak detection
     with tempfile.TemporaryDirectory() as td:
@@ -125,8 +128,8 @@ def run_suite():
 
     with tempfile.TemporaryDirectory() as td:
         c = make_copy(td)
-        mutate_json(c / "data/pns_qnm_results.json", lambda d: d["pns_contraction_track"][0].update({"f_CA_mono_Hz": 100.0}))
-        results.append(expect_fail("T21_t2_violate_cowling_ineq", [sys.executable, "-B", "src/prove_theorem_2.py", "--verify"], c))
+        mutate_json(c / "data/pns_qnm_results.json", lambda d: d["parametric_static_grid_Mb1p55"][0].update({"f_CA_Nhydro_no_dPhi_ablation_Hz": 100.0}))
+        results.append(expect_fail("T21_t2_violate_rayleigh_ritz_ablation", [sys.executable, "-B", "src/prove_theorem_2.py", "--verify"], c))
 
     with tempfile.TemporaryDirectory() as td:
         c = make_copy(td)
@@ -163,10 +166,10 @@ def run_suite():
 
     with tempfile.TemporaryDirectory() as td:
         c = make_copy(td)
-        mutate_json(c / "data/results_t5.json", lambda d: d["cramer_rao_sympy"]["at_SNR10_T0p2s_f1kHz"].update({"bias_over_sigma_at_20pct": 1.0}))
-        results.append(expect_fail("T28_t5_corrupt_crb_bias", [sys.executable, "-B", "src/prove_theorem_5.py", "--verify"], c))
+        mutate_json(c / "data/results_t5.json", lambda d: d["cramer_rao_sympy"]["unit_scaling_SNR1_T1s_f1kHz"].update({"bias_over_sigma_per_unit_eps_f": 1.0}))
+        results.append(expect_fail("T28_t5_corrupt_crb_unit_scaling", [sys.executable, "-B", "src/prove_theorem_5.py", "--verify"], c))
 
-    # 29-30: Audit & LD85 certification tampers
+    # 29-30: Audit & catalog tampers
     with tempfile.TemporaryDirectory() as td:
         c = make_copy(td)
         mutate_json(c / "data/audit_report.json", lambda d: d["checked_by_calculation"][0].update({"flagged": False}))
@@ -176,6 +179,37 @@ def run_suite():
         c = make_copy(td)
         mutate_json(c / "data/literature_catalog.json", lambda d: d.update({"n_papers": 10}))
         results.append(expect_fail("T30_audit_drop_papers_count", [sys.executable, "-B", "src/audit_literature.py", "--verify"], c))
+
+    # 31-36: Revision-1 regression tests (Marek+2006 Eqs. 6-7 & no unsourced t_pb time series)
+    with tempfile.TemporaryDirectory() as td:
+        c = make_copy(td)
+        mutate_json(c / "data/pns_qnm_results.json", lambda d: d.update({"pns_contraction_track": []}))
+        results.append(expect_fail("T31_rev1_reintroduce_t_pb_track", [sys.executable, "-B", "src/prove_theorem_2.py", "--verify"], c))
+
+    with tempfile.TemporaryDirectory() as td:
+        c = make_copy(td)
+        mutate_json(c / "data/pns_qnm_results.json", lambda d: d["parametric_static_grid_Mb1p55"][0].update({"t_pb_s": 0.1}))
+        results.append(expect_fail("T32_rev1_reintroduce_t_pb_key", [sys.executable, "-B", "src/prove_theorem_2.py", "--verify"], c))
+
+    with tempfile.TemporaryDirectory() as td:
+        c = make_copy(td)
+        mutate_json(c / "data/results_t5.json", lambda d: d.update({"is_simulation_detectability_claim": True}))
+        results.append(expect_fail("T33_rev1_t5_detectability_claim_flag", [sys.executable, "-B", "src/prove_theorem_5.py", "--verify"], c))
+
+    with tempfile.TemporaryDirectory() as td:
+        c = make_copy(td)
+        mutate_json(c / "data/pns_qnm_results.json", lambda d: d["gr_compactness_sweep_G2_K100"][0].update({"f_CA_Nhydro_Hz": 500.0}))
+        results.append(expect_fail("T34_rev1_CA_Nhydro_below_enth", [sys.executable, "-B", "src/prove_theorem_2.py", "--verify"], c))
+
+    with tempfile.TemporaryDirectory() as td:
+        c = make_copy(td)
+        mutate_json(c / "data/results_t2.json", lambda d: d["effective_potential_interpretation"].update({"lapse_factor_justified_for_raw_sim_waveforms": True}))
+        results.append(expect_fail("T35_rev1_lapse_justified_flipped", [sys.executable, "-B", "src/prove_theorem_2.py", "--verify"], c))
+
+    with tempfile.TemporaryDirectory() as td:
+        c = make_copy(td)
+        mutate_json(c / "data/audit_report.json", lambda d: d["checked_by_calculation"][4].update({"flagged": not d["checked_by_calculation"][4]["flagged"]}))
+        results.append(expect_fail("T36_rev1_AUD05_flag_tampered", [sys.executable, "-B", "src/audit_literature.py", "--verify"], c))
 
     for line in results:
         print(line)
