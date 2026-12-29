@@ -1,0 +1,111 @@
+{
+  "theorem": "T1: Hydrostatic/metric anatomy of Case A vs TOV_POT vs full GR TOV",
+  "sympy_residuals": {
+    "tov_interior": "0",
+    "nu_prime_interior": "0",
+    "proper_radius_deriv": "0",
+    "caseA_minus_GR_O_C0": "0",
+    "caseA_minus_GR_O_C1": "0",
+    "caseA_minus_GR_O_C2": "12/175"
+  },
+  "pn_series": {
+    "pc_over_rho": "37*C**4/8 + 17*C**3/8 + C**2 + C/2",
+    "alpha_center": "-15*C**4/16 - 3*C**3/4 - 3*C**2/4 - 3*C/2 + 1",
+    "alpha_surface": "-5*C**4/8 - C**3/2 - C**2/2 - C + 1",
+    "R_proper_over_R": "35*C**4/72 + 5*C**3/14 + 3*C**2/10 + C/3 + 1",
+    "M_proper_over_M": "105*C**4/88 + 5*C**3/6 + 9*C**2/14 + 3*C/5 + 1",
+    "m_CaseA_over_M0": "-15*C**4/88 - C**3/6 - 3*C**2/14 - 3*C/5 + 1",
+    "M_GR_over_Mb_GR": "-928703*C**4/2695000 - 1459*C**3/5250 - 99*C**2/350 - 3*C/5 + 1",
+    "CaseA_minus_GR_PN": "58666*C**4/336875 + 292*C**3/2625 + 12*C**2/175"
+  },
+  "arb_80dps_checks": [
+    {
+      "C": "0.05",
+      "pc_over_rho": "0.027798112126905295662",
+      "alpha_center": "0.92302494707577069940",
+      "alpha_surface": "0.94868329805051379960",
+      "R_proper_over_R": "1.0174645903152925306",
+      "M_proper_over_M": "1.0317193839716809654",
+      "CaseA_ratio_minus_GR_ratio": 0.00018651651349173913,
+      "TOV_POT_O_C_excess_pct": 3.0744196982686147
+    },
+    {
+      "C": "0.10",
+      "pc_over_rho": "0.062718448709650283408",
+      "alpha_center": "0.84164078649987381785",
+      "alpha_surface": "0.89442719099991587856",
+      "R_proper_over_R": "1.0367475713310458214",
+      "M_proper_over_M": "1.0674028524834745712",
+      "CaseA_ratio_minus_GR_ratio": 0.0008176984252033975,
+      "TOV_POT_O_C_excess_pct": 6.314659205439785
+    },
+    {
+      "C": "0.15",
+      "pc_over_rho": "0.10817359491851907471",
+      "alpha_center": "0.75499003980111332197",
+      "alpha_surface": "0.83666002653407554798",
+      "R_proper_over_R": "1.0582725367454619466",
+      "M_proper_over_M": "1.1080625510569319933",
+      "CaseA_ratio_minus_GR_ratio": 0.0020345302601191308,
+      "TOV_POT_O_C_excess_pct": 9.752387259532947
+    },
+    {
+      "C": "0.20",
+      "pc_over_rho": "0.17027121329158335320",
+      "alpha_center": "0.66189500386222506555",
+      "alpha_surface": "0.77459666924148337704",
+      "R_proper_over_R": "1.0826361195712083748",
+      "M_proper_over_M": "1.1551479387364687416",
+      "CaseA_ratio_minus_GR_ratio": 0.004044503136727082,
+      "TOV_POT_O_C_excess_pct": 13.431001652149737
+    },
+    {
+      "C": "0.25",
+      "pc_over_rho": "0.26120387496374144251",
+      "alpha_center": "0.56066017177982128660",
+      "alpha_surface": "0.70710678118654752440",
+      "R_proper_over_R": "1.1107207345395915618",
+      "M_proper_over_M": "1.2108418600591321121",
+      "CaseA_ratio_minus_GR_ratio": 0.007168871880345716,
+      "TOV_POT_O_C_excess_pct": 17.412832097565204
+    },
+    {
+      "C": "0.35",
+      "pc_over_rho": "0.70320300882960719230",
+      "alpha_center": "0.32158383625774917019",
+      "alpha_surface": "0.54772255750516611346",
+      "R_proper_over_R": "1.1846587084327787287",
+      "M_proper_over_M": "1.3648631805591698899",
+      "CaseA_ratio_minus_GR_ratio": 0.019333541788482015,
+      "TOV_POT_O_C_excess_pct": 26.732582851981494
+    },
+    {
+      "C": "0.40",
+      "pc_over_rho": "1.6180339887498948482",
+      "alpha_center": "0.17082039324993690892",
+      "alpha_surface": "0.44721359549995793928",
+      "R_proper_over_R": "1.2378298970946586876",
+      "M_proper_over_M": "1.4824055654900639031",
+      "CaseA_ratio_minus_GR_ratio": 0.031432361313717176,
+      "TOV_POT_O_C_excess_pct": 32.542077331623275
+    }
+  ],
+  "arb_max_identity_err": 0.0,
+  "arb_buchdahl_denom_err": 0.0,
+  "cpp17_max_baryonic_mass_G2_K100": {
+    "GR": {
+      "Mb_max": 1.79854820169559,
+      "rho_b_c": 0.003138336391587
+    },
+    "CASE_A": {
+      "Mb_max": 1.8052497267615,
+      "rho_b_c": 0.0034822022531845,
+      "ratio_to_GR": 1.00372607476385
+    },
+    "TOV_POT": {
+      "Mb_max": 1.45186316548639,
+      "rho_b_c": 0.00246228882668983,
+      "ratio_to_GR": 0.807241732035674
+    }
+  }
+}

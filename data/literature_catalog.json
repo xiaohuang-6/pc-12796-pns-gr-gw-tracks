@@ -1,0 +1,546 @@
+{
+  "note": "Metadata from official arXiv Atom API; PDFs audited locally and NOT redistributed in this repository.",
+  "n_papers": 27,
+  "n_checked_by_calculation": 10,
+  "n_manual_reading_only": 17,
+  "entries": [
+    {
+      "arxiv_id": "0802.2459",
+      "arxiv_id_versioned": "0802.2459v2",
+      "url": "https://arxiv.org/abs/0802.2459",
+      "title": "Exploring the relativistic regime with Newtonian hydrodynamics: II. An effective gravitational potential for rapid rotation",
+      "authors": [
+        "Bernhard Mueller",
+        "Harald Dimmelmeier",
+        "Ewald Mueller"
+      ],
+      "published": "2008-02-18",
+      "updated": "2008-09-08",
+      "journal_ref": null,
+      "doi": "10.1051/0004-6361:200809609",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 373583,
+      "pdf_sha256": "887f3c75f45d3c96d334ccbee3519a0e5cc6fba25680f6894b4ffabec657c0a8"
+    },
+    {
+      "arxiv_id": "1001.4841",
+      "arxiv_id_versioned": "1001.4841v2",
+      "url": "https://arxiv.org/abs/1001.4841",
+      "title": "A new multi-dimensional general relativistic neutrino hydrodynamics code for core-collapse supernovae. I. Method and code tests in spherical symmetry",
+      "authors": [
+        "B. Mueller",
+        "H. -Th. Janka",
+        "H. Dimmelmeier"
+      ],
+      "published": "2010-01-27",
+      "updated": "2010-04-21",
+      "journal_ref": null,
+      "doi": "10.1088/0067-0049/189/1/104",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 906722,
+      "pdf_sha256": "64802e9ec752d6126a5a05fa277ecd9527c382ed4fea7ab50714d1a9171e95d2"
+    },
+    {
+      "arxiv_id": "1210.6984",
+      "arxiv_id_versioned": "1210.6984v2",
+      "url": "https://arxiv.org/abs/1210.6984",
+      "title": "A New Multi-Dimensional General Relativistic Neutrino Hydrodynamics Code of Core-Collapse Supernovae III. Gravitational Wave Signals from Supernova Explosion Models",
+      "authors": [
+        "Bernhard Mueller",
+        "Hans-Thomas Janka",
+        "Andreas Marek"
+      ],
+      "published": "2012-10-25",
+      "updated": "2013-03-12",
+      "journal_ref": "ApJ 766 (2013) 43",
+      "doi": "10.1088/0004-637X/766/1/43",
+      "role": "card_source_4",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 1788091,
+      "pdf_sha256": "9f76136d0c19d0c42a0c1cdb8d9ac9fd1f9b722d633e6c922ff8d4c49d3ca790"
+    },
+    {
+      "arxiv_id": "1501.06330",
+      "arxiv_id_versioned": "1501.06330v2",
+      "url": "https://arxiv.org/abs/1501.06330",
+      "title": "A New Multi-Energy Neutrino Radiation-Hydrodynamics Code in Full General Relativity and Its Application to Gravitational Collapse of Massive Stars",
+      "authors": [
+        "Takami Kuroda",
+        "Tomoya Takiwaki",
+        "Kei Kotake"
+      ],
+      "published": "2015-01-26",
+      "updated": "2016-01-08",
+      "journal_ref": null,
+      "doi": "10.3847/0067-0049/222/2/20",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 1446805,
+      "pdf_sha256": "a2f33017db3c29bf022971683f9a1c54157fc15027ba31eb910aac0574f6327d"
+    },
+    {
+      "arxiv_id": "1511.07443",
+      "arxiv_id_versioned": "1511.07443v3",
+      "url": "https://arxiv.org/abs/1511.07443",
+      "title": "Two Dimensional Core-Collapse Supernova Explosions Aided by General Relativity with Multidimensional Neutrino Transport",
+      "authors": [
+        "Evan O'Connor",
+        "Sean Couch"
+      ],
+      "published": "2015-11-23",
+      "updated": "2018-04-05",
+      "journal_ref": "ApJ 854 63 2018",
+      "doi": "10.3847/1538-4357/aaa893",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 4005360,
+      "pdf_sha256": "7c3f480ffdecc947408e40afe2faa424d53b84bf22a4cb6ba72c158f19f6cd01"
+    },
+    {
+      "arxiv_id": "1605.09215",
+      "arxiv_id_versioned": "1605.09215v2",
+      "url": "https://arxiv.org/abs/1605.09215",
+      "title": "A New Gravitational-Wave Signature from Standing Accretion Shock Instabilities in Supernovae",
+      "authors": [
+        "Takami Kuroda",
+        "Kei Kotake",
+        "Tomoya Takiwaki"
+      ],
+      "published": "2016-05-30",
+      "updated": "2016-08-24",
+      "journal_ref": null,
+      "doi": "10.3847/2041-8205/829/1/L14",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 981663,
+      "pdf_sha256": "b5a72430d8d1508cd555a9d0886aedde7bb4c095c9f1b65559d21b603c18d6f0"
+    },
+    {
+      "arxiv_id": "1607.05199",
+      "arxiv_id_versioned": "1607.05199v2",
+      "url": "https://arxiv.org/abs/1607.05199",
+      "title": "Gravitational Wave Signals from 3D Neutrino Hydrodynamics Simulations of Core-Collapse Supernovae",
+      "authors": [
+        "Haakon Andresen",
+        "Bernhard Mueller",
+        "Ewald Mueller",
+        "Hans-Thomas Janka"
+      ],
+      "published": "2016-07-15",
+      "updated": "2017-04-18",
+      "journal_ref": "Mon Not R Astron Soc (2017) 468 (2): 2032-2051",
+      "doi": "10.1093/mnras/stx618",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 5216476,
+      "pdf_sha256": "5427d93e3e219775e96902c0a7f38ab4eb420af003683b7dc1e60f5e58469927"
+    },
+    {
+      "arxiv_id": "1708.05252",
+      "arxiv_id_versioned": "1708.05252v2",
+      "url": "https://arxiv.org/abs/1708.05252",
+      "title": "Correlated Signatures of Gravitational-Wave and Neutrino Emission in Three-Dimensional General-Relativistic Core-Collapse Supernova Simulations",
+      "authors": [
+        "Takami Kuroda",
+        "Kei Kotake",
+        "Kazuhiro Hayama",
+        "Tomoya Takiwaki"
+      ],
+      "published": "2017-08-17",
+      "updated": "2017-11-04",
+      "journal_ref": null,
+      "doi": "10.3847/1538-4357/aa988d",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 2099698,
+      "pdf_sha256": "a016b371ed39fc9ec3a0109eacdc6fb4e81abc4dd6f53b76c5dd025db7c191bb"
+    },
+    {
+      "arxiv_id": "1801.01914",
+      "arxiv_id_versioned": "1801.01914v3",
+      "url": "https://arxiv.org/abs/1801.01914",
+      "title": "The gravitational wave signal from core-collapse supernovae",
+      "authors": [
+        "Viktoriya Morozova",
+        "David Radice",
+        "Adam Burrows",
+        "David Vartanyan"
+      ],
+      "published": "2018-01-05",
+      "updated": "2018-05-19",
+      "journal_ref": null,
+      "doi": "10.3847/1538-4357/aac5f1",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 14008097,
+      "pdf_sha256": "38f1083b5ddc6464a2155297326de48e72e2edc6390bc985ad06e645ce7f21a1"
+    },
+    {
+      "arxiv_id": "1812.07703",
+      "arxiv_id_versioned": "1812.07703v3",
+      "url": "https://arxiv.org/abs/1812.07703",
+      "title": "Characterizing the Gravitational Wave Signal from Core-Collapse Supernovae",
+      "authors": [
+        "David Radice",
+        "Viktoriya Morozova",
+        "Adam Burrows",
+        "David Vartanyan",
+        "Hiroki Nagakura"
+      ],
+      "published": "2018-12-18",
+      "updated": "2019-04-23",
+      "journal_ref": "ApJL 876:L9 (2019)",
+      "doi": "10.3847/2041-8213/ab191a",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 1420752,
+      "pdf_sha256": "4798e36a40bd43506087823ecba8b36e1e3f2a0db5d4c438dceea8c5f8361f4a"
+    },
+    {
+      "arxiv_id": "1902.10048",
+      "arxiv_id_versioned": "1902.10048v3",
+      "url": "https://arxiv.org/abs/1902.10048",
+      "title": "Universal relations for gravitational-wave asteroseismology of proto-neutron stars",
+      "authors": [
+        "Alejandro Torres-Forn\u00e9",
+        "Pablo Cerd\u00e1-Dur\u00e1n",
+        "Martin Obergaulinger",
+        "Bernhard M\u00fcller",
+        "Jos\u00e9 A. Font"
+      ],
+      "published": "2019-02-26",
+      "updated": "2021-11-08",
+      "journal_ref": "Phys. Rev. Lett. 123, 051102 (2019)",
+      "doi": "10.1103/PhysRevLett.123.051102",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 1653640,
+      "pdf_sha256": "92b8c5f436e05542473e4d7e28aeac6b3fd995a64751ad3f4b9dfc756bd32664"
+    },
+    {
+      "arxiv_id": "2008.00419",
+      "arxiv_id_versioned": "2008.00419v3",
+      "url": "https://arxiv.org/abs/2008.00419",
+      "title": "Avoided crossing in gravitational wave spectra from protoneutron star",
+      "authors": [
+        "Hajime Sotani",
+        "Tomoya Takiwaki"
+      ],
+      "published": "2020-08-02",
+      "updated": "2021-10-08",
+      "journal_ref": null,
+      "doi": "10.1093/mnras/staa2597",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 890026,
+      "pdf_sha256": "343b857fb287284ee8443fcb8423dc1e1e2ffaac25187c56957fe69509cd8d89"
+    },
+    {
+      "arxiv_id": "2009.05206",
+      "arxiv_id_versioned": "2009.05206v1",
+      "url": "https://arxiv.org/abs/2009.05206",
+      "title": "Accuracy of relativistic Cowling approximation in protoneutron star asteroseismology",
+      "authors": [
+        "Hajime Sotani",
+        "Tomoya Takiwaki"
+      ],
+      "published": "2020-09-11",
+      "updated": "2020-09-11",
+      "journal_ref": null,
+      "doi": "10.1103/PhysRevD.102.063025",
+      "role": "cowling_accuracy",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 496399,
+      "pdf_sha256": "b65c941cd355a127cc2a20c740cffeb92314184d8b84bb245a48bb688215cad9"
+    },
+    {
+      "arxiv_id": "2110.03131",
+      "arxiv_id_versioned": "2110.03131v3",
+      "url": "https://arxiv.org/abs/2110.03131",
+      "title": "Universal relation for supernova gravitational waves",
+      "authors": [
+        "Hajime Sotani",
+        "Tomoya Takiwaki",
+        "Hajime Togashi"
+      ],
+      "published": "2021-10-07",
+      "updated": "2021-11-25",
+      "journal_ref": null,
+      "doi": "10.1103/PhysRevD.104.123009",
+      "role": "universal_relation_stt21",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 565922,
+      "pdf_sha256": "63619058929d398dc14433aa9fa8a3af4d4d23e1827bb2b7c0f6165874093d08"
+    },
+    {
+      "arxiv_id": "2208.10643",
+      "arxiv_id_versioned": "2208.10643v1",
+      "url": "https://arxiv.org/abs/2208.10643",
+      "title": "Core Collapse Supernova Gravitational Wave Emission for Progenitors of 9.6, 15, and 25 Solar Masses",
+      "authors": [
+        "Anthony Mezzacappa",
+        "Pedro Marronetti",
+        "Ryan E. Landfield",
+        "Eric J. Lentz",
+        "W. Raphael Hix",
+        "J. Austin Harris",
+        "Stephen W. Bruenn",
+        "John M. Blondin",
+        "O. E. Bronson Messer",
+        "Jordi Casanova",
+        "Luke L. Kronzer"
+      ],
+      "published": "2022-08-22",
+      "updated": "2022-08-22",
+      "journal_ref": null,
+      "doi": "10.1103/PhysRevD.107.043008",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 9062228,
+      "pdf_sha256": "b1e66a95e6ebb388bf2f8d515a812e5d4a9cff83b40a7d888ab1c96ed798dde1"
+    },
+    {
+      "arxiv_id": "2301.10019",
+      "arxiv_id_versioned": "2301.10019v2",
+      "url": "https://arxiv.org/abs/2301.10019",
+      "title": "Inference of proto-neutron star properties in core-collapse supernovae from a gravitational-wave detector network",
+      "authors": [
+        "T. Bruel",
+        "M-A. Bizouard",
+        "M. Obergaulinger",
+        "P. Maturana-Russel",
+        "A. Torres-Forn\u00e9",
+        "P. Cerd\u00e1-Dur\u00e1n",
+        "N. Christensen",
+        "J. A. Font",
+        "R. Meyer"
+      ],
+      "published": "2023-01-24",
+      "updated": "2023-07-06",
+      "journal_ref": "Phys. Rev. D 107, 083029 (2023)",
+      "doi": "10.1103/PhysRevD.107.083029",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 1150600,
+      "pdf_sha256": "9dde5acfaf6bcc5aa5381303fc568dd1c2cfa93cfea05c351df445a2f18363e1"
+    },
+    {
+      "arxiv_id": "2302.07092",
+      "arxiv_id_versioned": "2302.07092v2",
+      "url": "https://arxiv.org/abs/2302.07092",
+      "title": "The Gravitational-Wave Signature of Core-Collapse Supernovae",
+      "authors": [
+        "David Vartanyan",
+        "Adam Burrows",
+        "Tianshu Wang",
+        "Matthew S. B. Coleman",
+        "Christopher J. White"
+      ],
+      "published": "2023-02-06",
+      "updated": "2023-05-30",
+      "journal_ref": null,
+      "doi": null,
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 16967805,
+      "pdf_sha256": "e947ac6e96bc0666a9c6b93694cdbae99f4425bb656e15426cd1fc2ec4b14661"
+    },
+    {
+      "arxiv_id": "2405.09030",
+      "arxiv_id_versioned": "2405.09030v1",
+      "url": "https://arxiv.org/abs/2405.09030",
+      "title": "Universality in supernova gravitational waves with proto-neutron star properties",
+      "authors": [
+        "Hajime Sotani",
+        "Bernhard M\u00fcller",
+        "Tomoya Takiwaki"
+      ],
+      "published": "2024-05-15",
+      "updated": "2024-05-15",
+      "journal_ref": null,
+      "doi": "10.1103/PhysRevD.109.123021",
+      "role": "card_source_2",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 1452438,
+      "pdf_sha256": "dbe2449b526b453da4b73c8a814cd29166a5e060c77df5ab81693794aea7a3dd"
+    },
+    {
+      "arxiv_id": "2502.14836",
+      "arxiv_id_versioned": "2502.14836v3",
+      "url": "https://arxiv.org/abs/2502.14836",
+      "title": "Long-Term Multidimensional Models of Core-Collapse Supernovae: Progress and Challenges",
+      "authors": [
+        "H. -Thomas Janka"
+      ],
+      "published": "2025-02-20",
+      "updated": "2026-02-11",
+      "journal_ref": null,
+      "doi": null,
+      "role": "card_source_1",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 3482558,
+      "pdf_sha256": "8184794bcc014fa9c764453e6b46aaaa0f315a76d3eeb3cdf3137187842b84b8"
+    },
+    {
+      "arxiv_id": "2509.19424",
+      "arxiv_id_versioned": "2509.19424v1",
+      "url": "https://arxiv.org/abs/2509.19424",
+      "title": "Gravitational waves from magnetorotational core-collapse supernovae using 3D GRMHD simulations: effect of rotation and magnetic fields",
+      "authors": [
+        "Sophia C. Schnauck",
+        "Swapnil Shankar",
+        "Philipp M\u00f6sta",
+        "Roland Haas",
+        "Erik Schnetter"
+      ],
+      "published": "2025-09-23",
+      "updated": "2025-09-23",
+      "journal_ref": "Mon Not R Astron Soc (2026)",
+      "doi": "10.1093/mnras/stag056",
+      "role": "settled_2",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 13125765,
+      "pdf_sha256": "92e57b10e25806653a958133ecbfb2d614ef1ae484d80eff08443fe31e4bcd56"
+    },
+    {
+      "arxiv_id": "2509.19724",
+      "arxiv_id_versioned": "2509.19724v1",
+      "url": "https://arxiv.org/abs/2509.19724",
+      "title": "Effects of multidimensional treatment of gravity in simulations on supernova gravitational waves",
+      "authors": [
+        "Hajime Sotani",
+        "Bernhard M\u00fcller",
+        "Tomoya Takiwaki"
+      ],
+      "published": "2025-09-24",
+      "updated": "2025-09-24",
+      "journal_ref": null,
+      "doi": "10.1103/317p-9hxm",
+      "role": "card_source_3_and_settled_0",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 1223297,
+      "pdf_sha256": "e2aa5351253d95ee2aa0c32031861829193019fea33e3de36e66ba67183b39c3"
+    },
+    {
+      "arxiv_id": "2604.20579",
+      "arxiv_id_versioned": "2604.20579v1",
+      "url": "https://arxiv.org/abs/2604.20579",
+      "title": "Approximating General Relativity in Core-Collapse Supernova Simulations",
+      "authors": [
+        "Steven A. Fromm",
+        "Vassilios Mewes",
+        "O. E. Bronson Messer",
+        "Eric J. Lentz",
+        "W. Raphael Hix",
+        "J. Austin Harris"
+      ],
+      "published": "2026-04-22",
+      "updated": "2026-04-22",
+      "journal_ref": null,
+      "doi": null,
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 840417,
+      "pdf_sha256": "b32e5b44a089498b9d5f7000f932a5e96db4566bf1d6b3801a9ec388be4611b9"
+    },
+    {
+      "arxiv_id": "2607.20921",
+      "arxiv_id_versioned": "2607.20921v2",
+      "url": "https://arxiv.org/abs/2607.20921",
+      "title": "Exploring Physics beyond the Standard Model from kHz-Gravitational-Wave Signals of Core-Collapse Supernovae",
+      "authors": [
+        "Kei Kotake",
+        "Takami Kuroda"
+      ],
+      "published": "2026-07-23",
+      "updated": "2026-07-29",
+      "journal_ref": null,
+      "doi": "10.1088/1361-6382/ae8ef2",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 1503798,
+      "pdf_sha256": "82a87bdc9dedb4dede536108b9b2ead5b284247d15743280fda3d2d9a932350c"
+    },
+    {
+      "arxiv_id": "2607.22909",
+      "arxiv_id_versioned": "2607.22909v1",
+      "url": "https://arxiv.org/abs/2607.22909",
+      "title": "Universal relations applied to proto-neutron star generated gravitational waves from three-dimensional core collapse supernova simulations",
+      "authors": [
+        "R. Daniel Murphy",
+        "Anthony Mezzacappa",
+        "Colter J. Richardson",
+        "Pedro Marronetti",
+        "Eric J. Lentz",
+        "Ryan E. Landfield"
+      ],
+      "published": "2026-07-24",
+      "updated": "2026-07-24",
+      "journal_ref": null,
+      "doi": null,
+      "role": "settled_1",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 7345940,
+      "pdf_sha256": "189ce34ab8d7baa93a2da19da0ec0d722be260e1f9cadef49319c3670ebf0ddb"
+    },
+    {
+      "arxiv_id": "2608.26681",
+      "arxiv_id_versioned": "2608.26681v1",
+      "url": "https://arxiv.org/abs/2608.26681",
+      "title": "ANRe-M1: a GPU-accelerated numerical relativity code with multi-energy M1 neutrino transport",
+      "authors": [
+        "Takami Kuroda",
+        "Masaru Shibata"
+      ],
+      "published": "2026-08-27",
+      "updated": "2026-08-27",
+      "journal_ref": null,
+      "doi": null,
+      "role": "recent_2026_full_gr_gpu",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 983396,
+      "pdf_sha256": "a19bc4b1d9f4c3b74f15c794410b7448f720e56e0ce1d3b225f17d47d14f0bb9"
+    },
+    {
+      "arxiv_id": "astro-ph/0203101",
+      "arxiv_id_versioned": "astro-ph/0203101v2",
+      "url": "https://arxiv.org/abs/astro-ph/0203101",
+      "title": "Radiation hydrodynamics with neutrinos: Variable Eddington factor method for core-collapse supernova simulations",
+      "authors": [
+        "Markus Rampp",
+        "H. -Thomas Janka"
+      ],
+      "published": "2002-03-07",
+      "updated": "2002-10-01",
+      "journal_ref": "Astron.Astrophys.396:361,2002",
+      "doi": "10.1051/0004-6361:20021398",
+      "role": "supporting_primary_source",
+      "audit_bucket": "manual_reading_only",
+      "pdf_bytes": 1026271,
+      "pdf_sha256": "3b5764754716570d2407f8c19ab658cb3cbb8a49dd0cfa131baf9672eb74d3b0"
+    },
+    {
+      "arxiv_id": "astro-ph/0502161",
+      "arxiv_id_versioned": "astro-ph/0502161v2",
+      "url": "https://arxiv.org/abs/astro-ph/0502161",
+      "title": "Exploring the relativistic regime with Newtonian hydrodynamics: An improved effective gravitational potential for supernova simulations",
+      "authors": [
+        "A. Marek",
+        "H. Dimmelmeier",
+        "H. -Th. Janka",
+        "E. Mueller",
+        "R. Buras"
+      ],
+      "published": "2005-02-08",
+      "updated": "2005-07-13",
+      "journal_ref": "Astron.Astrophys. 445 (2006) 273",
+      "doi": "10.1051/0004-6361:20052840",
+      "role": "core_case_a_potential",
+      "audit_bucket": "checked_by_calculation",
+      "pdf_bytes": 621071,
+      "pdf_sha256": "2ba5739fd8ca9ccec553a6bf7cef0f028902453a16f2ff6a6fc27b31c8a6dd46"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+src/pns_qnm_solver
+__pycache__/
+*.pyc
+*.pyo
+*.o
+.DS_Store

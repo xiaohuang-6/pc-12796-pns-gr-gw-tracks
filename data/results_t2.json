@@ -1,0 +1,193 @@
+{
+  "theorem": "T2: Cowling Rayleigh-Ritz inequality, Kelvin arbitrary-l ratio, and 3-way frequency-bias decomposition",
+  "sympy": {
+    "w2_full_over_omdyn2": "2*l*(l - 1)/(2*l + 1)",
+    "w2_cow_over_omdyn2": "l",
+    "ratio_cow_over_full": "sqrt(l + 1/2)/sqrt(l - 1)",
+    "ratio_large_l_asymp": "1 + 3/(4*l) + 15/(32*l**2) + 51/(128*l**3)",
+    "rayleigh_ritz_identity": "delta(omega^2) = -(1/(4*pi*G)) * int |grad delta Phi|^2 dV / int rho |xi|^2 dV < 0"
+  },
+  "kelvin_arb_80dps": [
+    {
+      "l": 2,
+      "w_full_over_omdyn": "0.89442719099991587856",
+      "w_cow_over_omdyn": "1.4142135623730950488",
+      "ratio_cow_over_full": "1.5811388300841896660",
+      "bias_pct": 58.113883008418966
+    },
+    {
+      "l": 3,
+      "w_full_over_omdyn": "1.3093073414159542876",
+      "w_cow_over_omdyn": "1.7320508075688772935",
+      "ratio_cow_over_full": "1.3228756555322952953",
+      "bias_pct": 32.28756555322953
+    },
+    {
+      "l": 4,
+      "w_full_over_omdyn": "1.6329931618554520655",
+      "w_cow_over_omdyn": "2.0000000000000000000",
+      "ratio_cow_over_full": "1.2247448713915890491",
+      "bias_pct": 22.474487139158907
+    },
+    {
+      "l": 5,
+      "w_full_over_omdyn": "1.9069251784911846309",
+      "w_cow_over_omdyn": "2.2360679774997896964",
+      "ratio_cow_over_full": "1.1726039399558573886",
+      "bias_pct": 17.26039399558574
+    },
+    {
+      "l": 10,
+      "w_full_over_omdyn": "2.9277002188455995381",
+      "w_cow_over_omdyn": "3.1622776601683793320",
+      "ratio_cow_over_full": "1.0801234497346433718",
+      "bias_pct": 8.012344973464337
+    }
+  ],
+  "newtonian_index_sweep_monotonic": true,
+  "kelvin_l2_upper_bound": 1.5811388300841898,
+  "max_multiplicative_decomp_rel_err": 1.6118463003949002e-16,
+  "pns_track_decomposition": [
+    {
+      "t_pb_s": 0.05,
+      "C_gr": 0.0491619254084732,
+      "f_GR_Hz": 418.370502318148,
+      "cow_over_gr": 1.11368165518528,
+      "ca_mono_red_over_cow": 0.919986848573965,
+      "ca_mult_red_over_gr": 0.9122498111112493,
+      "inv_alpha_CA": 1.1167629819726435,
+      "ca_mono_over_gr": 1.1442046138447535,
+      "ca_mono_over_ca_mult": 1.123127090616185
+    },
+    {
+      "t_pb_s": 0.1,
+      "C_gr": 0.0590981698113233,
+      "f_GR_Hz": 504.209024746895,
+      "cow_over_gr": 1.1465090474320627,
+      "ca_mono_red_over_cow": 0.948894446440537,
+      "ca_mult_red_over_gr": 0.9399747633868678,
+      "inv_alpha_CA": 1.1321487719056815,
+      "ca_mono_over_gr": 1.231682840211837,
+      "ca_mono_over_ca_mult": 1.1573885919896318
+    },
+    {
+      "t_pb_s": 0.2,
+      "C_gr": 0.0717876554317959,
+      "f_GR_Hz": 615.032587828902,
+      "cow_over_gr": 1.1797624569244922,
+      "ca_mono_red_over_cow": 0.9639166197381551,
+      "ca_mult_red_over_gr": 0.9540532849148192,
+      "inv_alpha_CA": 1.1505869068506136,
+      "ca_mono_over_gr": 1.3084389616591654,
+      "ca_mono_over_ca_mult": 1.1919592517038178
+    },
+    {
+      "t_pb_s": 0.35,
+      "C_gr": 0.0863494447904801,
+      "f_GR_Hz": 747.610268631579,
+      "cow_over_gr": 1.2076035338740103,
+      "ca_mono_red_over_cow": 0.9730096515315966,
+      "ca_mult_red_over_gr": 0.9630505265485031,
+      "inv_alpha_CA": 1.1723980172709791,
+      "ca_mono_over_gr": 1.3775792696278217,
+      "ca_mono_over_ca_mult": 1.2200916372417336
+    },
+    {
+      "t_pb_s": 0.55,
+      "C_gr": 0.101312483727976,
+      "f_GR_Hz": 896.218850861521,
+      "cow_over_gr": 1.2252524372054987,
+      "ca_mono_red_over_cow": 0.9780986039675573,
+      "ca_mult_red_over_gr": 0.9686715329277152,
+      "inv_alpha_CA": 1.1971109880505164,
+      "ca_mono_over_gr": 1.4346389949552818,
+      "ca_mono_over_ca_mult": 1.2371765429262127
+    },
+    {
+      "t_pb_s": 0.8,
+      "C_gr": 0.116495241208601,
+      "f_GR_Hz": 1064.98586964156,
+      "cow_over_gr": 1.2329612907509118,
+      "ca_mono_red_over_cow": 0.9805525987253105,
+      "ca_mult_red_over_gr": 0.9717223265769379,
+      "inv_alpha_CA": 1.2257650000814313,
+      "ca_mono_over_gr": 1.4819295346703076,
+      "ca_mono_over_ca_mult": 1.24416550356764
+    },
+    {
+      "t_pb_s": 1.2,
+      "C_gr": 0.133145948308693,
+      "f_GR_Hz": 1267.95326513568,
+      "cow_over_gr": 1.234634153199704,
+      "ca_mono_red_over_cow": 0.9818438157791303,
+      "ca_mult_red_over_gr": 0.9735968123420875,
+      "inv_alpha_CA": 1.260723563062961,
+      "ca_mono_over_gr": 1.5282716802692675,
+      "ca_mono_over_ca_mult": 1.2450923140891452
+    },
+    {
+      "t_pb_s": 1.8,
+      "C_gr": 0.147442656322043,
+      "f_GR_Hz": 1451.06137014907,
+      "cow_over_gr": 1.2344810746591552,
+      "ca_mono_red_over_cow": 0.9829113926928261,
+      "ca_mult_red_over_gr": 0.975355987351909,
+      "inv_alpha_CA": 1.2926164267001348,
+      "ca_mono_over_gr": 1.5684420451786145,
+      "ca_mono_over_ca_mult": 1.2440437420602752
+    },
+    {
+      "t_pb_s": 2.5,
+      "C_gr": 0.159527324066809,
+      "f_GR_Hz": 1614.10288772464,
+      "cow_over_gr": 1.2326210388428627,
+      "ca_mono_red_over_cow": 0.983531761133494,
+      "ca_mult_red_over_gr": 0.9765398478978746,
+      "inv_alpha_CA": 1.3216182286864406,
+      "ca_mono_over_gr": 1.602226776451539,
+      "ca_mono_over_ca_mult": 1.2414464640157685
+    },
+    {
+      "t_pb_s": 3.5,
+      "C_gr": 0.169983464088259,
+      "f_GR_Hz": 1762.27786882735,
+      "cow_over_gr": 1.2295207458290205,
+      "ca_mono_red_over_cow": 0.9837299647127697,
+      "ca_mult_red_over_gr": 0.9771117016824651,
+      "inv_alpha_CA": 1.3486843890983113,
+      "ca_mono_over_gr": 1.6312558869143108,
+      "ca_mono_over_ca_mult": 1.2378486490596343
+    }
+  ],
+  "cpp_vs_python_crosscheck_N400": {
+    "python": {
+      "M_gr": 1.6362768914496675,
+      "R_gr_km": 11.465821283089557,
+      "omega_Cow": 0.07997811446808212,
+      "f_Cow_Hz": 2584.2930972922313
+    },
+    "rel_err_M": 4.605788381385364e-08,
+    "rel_err_R": 1.1122752516078149e-05,
+    "rel_err_fCow": 4.721972785660149e-07
+  },
+  "convergence_drift_N200_to_1600": {
+    "f_GR_drift_pct": 0.02118532106187319,
+    "tau_GW_drift_pct": 0.08068377492393962
+  },
+  "multipole_check": [
+    {
+      "l": 2,
+      "f_GR_Hz": 2304.63093344297,
+      "tau_GW_ms": 136.90666609651,
+      "f_Cow_Hz": 2584.40960589702,
+      "bias_Cow_pct": 12.1398471396927
+    },
+    {
+      "l": 3,
+      "f_GR_Hz": 2938.73492691443,
+      "tau_GW_ms": 13539.5739656408,
+      "f_Cow_Hz": 3115.27523696373,
+      "bias_Cow_pct": 6.00735739833012
+    }
+  ]
+}

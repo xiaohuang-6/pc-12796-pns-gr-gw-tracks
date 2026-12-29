@@ -1,0 +1,185 @@
+{
+  "theorem": "T5: GW phase dephasing, Cramer-Rao bias dominance, and read-only legacy TOV archive audit",
+  "dephasing_along_Mb1p55_track": {
+    "f_Cow_Hz": {
+      "cycles_0p05_to_3p50s": 1065.0706814761306,
+      "rad_0p05_to_3p50s": 6692.036456958573,
+      "cycles_0p20_to_1p20s": 221.00879422900988,
+      "rad_0p20_to_1p20s": 1388.6392086571914
+    },
+    "f_CA_mono_Hz": {
+      "cycles_0p05_to_3p50s": 2591.364076892551,
+      "rad_0p05_to_3p50s": 16282.020693484268,
+      "cycles_0p20_to_1p20s": 452.0419063181529,
+      "rad_0p20_to_1p20s": 2840.263064007669
+    },
+    "f_CA_mono_red_Hz": {
+      "cycles_0p05_to_3p50s": 961.0902643915033,
+      "rad_0p05_to_3p50s": 6038.708228098038,
+      "cycles_0p20_to_1p20s": 195.38587977247045,
+      "rad_0p20_to_1p20s": 1227.6456890167435
+    },
+    "f_CA_mult_Hz": {
+      "cycles_0p05_to_3p50s": 1194.2467650973563,
+      "rad_0p05_to_3p50s": 7503.67372760646,
+      "cycles_0p20_to_1p20s": 177.40038351256385,
+      "rad_0p20_to_1p20s": 1114.639483174165
+    },
+    "f_CA_mult_red_Hz": {
+      "cycles_0p05_to_3p50s": -119.99683833451577,
+      "rad_0p05_to_3p50s": -753.9623715314336,
+      "cycles_0p20_to_1p20s": -29.754013614342863,
+      "rad_0p20_to_1p20s": -186.94998117126045
+    },
+    "f_N_full_Hz": {
+      "cycles_0p05_to_3p50s": -966.9990525238708,
+      "rad_0p05_to_3p50s": -6075.834238874566,
+      "cycles_0p20_to_1p20s": -228.54110076761057,
+      "rad_0p20_to_1p20s": -1435.9660864297
+    }
+  },
+  "t_1rad_decoherence_1kHz": [
+    {
+      "abs_eps_f": 0.025,
+      "t_1rad_ms_at_1kHz": 6.366197723675813,
+      "t_halfcycle_ms_at_1kHz": 20.0
+    },
+    {
+      "abs_eps_f": 0.05,
+      "t_1rad_ms_at_1kHz": 3.1830988618379066,
+      "t_halfcycle_ms_at_1kHz": 10.0
+    },
+    {
+      "abs_eps_f": 0.1,
+      "t_1rad_ms_at_1kHz": 1.5915494309189533,
+      "t_halfcycle_ms_at_1kHz": 5.0
+    },
+    {
+      "abs_eps_f": 0.15,
+      "t_1rad_ms_at_1kHz": 1.0610329539459689,
+      "t_halfcycle_ms_at_1kHz": 3.3333333333333335
+    },
+    {
+      "abs_eps_f": 0.2,
+      "t_1rad_ms_at_1kHz": 0.7957747154594766,
+      "t_halfcycle_ms_at_1kHz": 2.5
+    },
+    {
+      "abs_eps_f": 0.3,
+      "t_1rad_ms_at_1kHz": 0.5305164769729844,
+      "t_halfcycle_ms_at_1kHz": 1.6666666666666667
+    }
+  ],
+  "cramer_rao_sympy": {
+    "time_variance_coeff": "pi**2*T**2/3",
+    "sigma_f_Hz_formula": "sqrt(3) / (pi * SNR * T)",
+    "at_SNR10_T0p2s_f1kHz": {
+      "sigma_f_Hz": 0.27566444771089604,
+      "bias_over_sigma_at_20pct": 725.5197456936871,
+      "bias_over_sigma_at_3pct": 108.82796185405307
+    }
+  },
+  "legacy_archive_audit": {
+    "total_rows": 32768,
+    "n_tasks": 4,
+    "grid_halving_median_ratio": 2.3420808177167567,
+    "all_DeltaE_zero": true,
+    "flaws_detected": [
+      "DeltaE=0 hardcoded across all 32,768 rows (phase-transition softening disabled)",
+      "Unphysically stiff EOS: median M_max = 3.419-3.487 M_sun (well above physical cold NS limits ~2.0-2.3 M_sun)",
+      "R_Newton_same_Pc matched at fixed central pressure P_c rather than fixed baryonic mass M_b",
+      "f_dyn_Hz uses Newtonian Kepler proxy sqrt(1.4*M_sun/R^3)/(2*pi) without GR QNM, metric perturbations, or lapse redshift",
+      "2nd-order midpoint integrator (dR_grid median ratio dr=0.05/0.025 = 2.34x; R_1.4 = 15.25-19.09 km)"
+    ],
+    "tasks_summary": [
+      {
+        "task": 0,
+        "dr_km": 0.05,
+        "file_sha256": "c6070839305d36e89b7332116eab27e92ee262f36459a305b7323be22b7b3847",
+        "n_rows": 8192,
+        "n_valid_1p4": 8192,
+        "n_missing_1p2": 0,
+        "n_missing_1p4": 0,
+        "n_missing_2p1": 0,
+        "P0_min": 4.00019706,
+        "P0_max": 5.99962602,
+        "DeltaE_max": 0.0,
+        "Mmax_median_Msun": 3.4188313,
+        "Cmax_median": 0.309851428,
+        "R1p4_median_km": 15.25137915,
+        "R_Newton_same_Pc_median_km": 18.449237500000002,
+        "dR_Newton_minus_GR_median_km": 3.19322775,
+        "dR_Newton_minus_GR_median_pct": 20.85419205087425,
+        "dR_grid_median_km": 0.000660647447,
+        "dR_grid_p99_km": 0.0010135379080999998,
+        "f_dyn_median_Hz": 1151.7979
+      },
+      {
+        "task": 1,
+        "dr_km": 0.025,
+        "file_sha256": "d27d5c1f3893d7d1ccd9bd78b1dd4be89d1dba52b46aa2d46b9e320a44dc58ce",
+        "n_rows": 8192,
+        "n_valid_1p4": 8192,
+        "n_missing_1p2": 0,
+        "n_missing_1p4": 0,
+        "n_missing_2p1": 0,
+        "P0_min": 6.00054227,
+        "P0_max": 7.99986637,
+        "DeltaE_max": 0.0,
+        "Mmax_median_Msun": 3.437121395,
+        "Cmax_median": 0.30533519600000003,
+        "R1p4_median_km": 16.30863515,
+        "R_Newton_same_Pc_median_km": 19.465260100000002,
+        "dR_Newton_minus_GR_median_km": 3.151331549999999,
+        "dR_Newton_minus_GR_median_pct": 19.266112763242184,
+        "dR_grid_median_km": 0.00028207713500000005,
+        "dR_grid_p99_km": 0.00045378259738,
+        "f_dyn_median_Hz": 1041.63013
+      },
+      {
+        "task": 2,
+        "dr_km": 0.05,
+        "file_sha256": "1b95702f6185000afc0638d046c44632d3b7cde44a1472939a3849ec62351f14",
+        "n_rows": 8192,
+        "n_valid_1p4": 8192,
+        "n_missing_1p2": 0,
+        "n_missing_1p4": 0,
+        "n_missing_2p1": 0,
+        "P0_min": 8.00003435,
+        "P0_max": 9.99988922,
+        "DeltaE_max": 0.0,
+        "Mmax_median_Msun": 3.4559149,
+        "Cmax_median": 0.300761673,
+        "R1p4_median_km": 17.59876045,
+        "R_Newton_same_Pc_median_km": 20.670959500000002,
+        "dR_Newton_minus_GR_median_km": 3.0703245500000005,
+        "dR_Newton_minus_GR_median_pct": 17.440224872533015,
+        "dR_grid_median_km": 0.0005574942065,
+        "dR_grid_p99_km": 0.00086117016863,
+        "f_dyn_median_Hz": 929.2163485000001
+      },
+      {
+        "task": 3,
+        "dr_km": 0.025,
+        "file_sha256": "32a64a45a3eba28b1e72b2b3d9b3a9183d4a128a26acd02117b6537f3546c587",
+        "n_rows": 8192,
+        "n_valid_1p4": 8192,
+        "n_missing_1p2": 0,
+        "n_missing_1p4": 0,
+        "n_missing_2p1": 0,
+        "P0_min": 10.0001293,
+        "P0_max": 11.9996238,
+        "DeltaE_max": 0.0,
+        "Mmax_median_Msun": 3.48724654,
+        "Cmax_median": 0.2977915495,
+        "R1p4_median_km": 19.090822099999997,
+        "R_Newton_same_Pc_median_km": 22.05273905,
+        "dR_Newton_minus_GR_median_km": 2.961458800000001,
+        "dR_Newton_minus_GR_median_pct": 15.519516544453255,
+        "dR_grid_median_km": 0.0002306771245,
+        "dR_grid_p99_km": 0.00040657195177000005,
+        "f_dyn_median_Hz": 822.4377119999999
+      }
+    ]
+  }
+}
